@@ -1,0 +1,21 @@
+# Lab 9-1：GPU 时间片共享（NVIDIA GPU Operator）。一张卡虚拟成 4 份 nvidia.com/gpu，适合小模型推理/开发环境。
+# 应用后执行：
+#   kubectl patch clusterpolicies.nvidia.com/cluster-policy -n gpu-operator --type merge \
+#     -p '{"spec": {"devicePlugin": {"config": {"name": "time-slicing-config", "default": "any"}}}}'
+# 观察：kubectl describe node <gpu-node> 里 nvidia.com/gpu 的 Allocatable 从 1 变为 4。
+# 思考题：时间片没有显存隔离，两个 Pod 都申请 90% 显存会怎样？和 MIG / MPS / HAMi 比各适合什么场景？
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: time-slicing-config
+  namespace: gpu-operator
+data:
+  any: |-
+    version: v1
+    flags:
+      migStrategy: none
+    sharing:
+      timeSlicing:
+        resources:
+        - name: nvidia.com/gpu
+          replicas: 4

@@ -1,0 +1,27 @@
+# Lab 9-2：Volcano gang scheduling。minAvailable=2：两个 worker 必须同时拿到 GPU 才会一起启动。
+# 实验：把 replicas 和 minAvailable 设成比集群空闲 GPU 多 1，观察 PodGroup 一直 Pending 而不是“部分启动占卡”；
+#       再用默认调度器（删掉 schedulerName）对比。
+apiVersion: batch.volcano.sh/v1alpha1
+kind: Job
+metadata:
+  name: gang-demo
+spec:
+  minAvailable: 2
+  schedulerName: volcano
+  queue: default
+  plugins:
+    svc: []
+    env: []
+  tasks:
+  - name: worker
+    replicas: 2
+    template:
+      spec:
+        restartPolicy: OnFailure
+        containers:
+        - name: worker
+          image: <你可用的 PyTorch CUDA 镜像>
+          command: ["bash", "-c", "nvidia-smi && sleep 3600"]
+          resources:
+            limits:
+              nvidia.com/gpu: 1

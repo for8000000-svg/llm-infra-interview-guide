@@ -1,0 +1,258 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>知识地图与学习计划 · LLM 推理 / AI Infra 面试指南</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--muted:#5f6670;--line:#e3e0d8;--card:#fff;--acc:#b4532a;--acc2:#2f6f6a;--tag:#f1ede4;--real:#2f6f6a;--add:#8a6d1f}
+@media (prefers-color-scheme:dark){:root{--bg:#16181b;--fg:#e6e3dc;--muted:#a3a7ad;--line:#2d3136;--card:#1d2024;--acc:#e08a5f;--acc2:#6fb8b0;--tag:#272b30;--real:#6fb8b0;--add:#d8b75a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif}
+a{color:var(--acc)}code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em}
+pre{background:var(--tag);padding:12px;border-radius:8px;overflow:auto;line-height:1.45}
+header.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top nav{max-width:1100px;margin:auto;display:flex;gap:18px;align-items:center;padding:10px 20px;flex-wrap:wrap}
+header.top nav a{text-decoration:none;color:var(--fg);font-weight:500}header.top nav a.on{color:var(--acc)}
+header.top nav .brand{font-weight:700;margin-right:auto}
+main{max-width:1100px;margin:auto;padding:24px 20px 80px}
+h1{font-size:1.9em;line-height:1.3;margin:.2em 0 .4em}h2{margin-top:2em;padding-bottom:.3em;border-bottom:1px solid var(--line)}
+.lead{color:var(--muted);font-size:1.05em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.stat{font-size:2em;font-weight:700;color:var(--acc)}
+.tag{display:inline-block;background:var(--tag);border-radius:999px;padding:0 9px;font-size:.78em;margin:2px 4px 2px 0;color:var(--muted);text-decoration:none}
+.tag.real{color:var(--real);border:1px solid var(--real)}.tag.add{color:var(--add);border:1px solid var(--add)}
+.tag.cA{color:var(--real)}.tag.cC{opacity:.8}
+.q{border-left:3px solid var(--line);padding:6px 0 6px 14px;margin:14px 0}.q.real{border-color:var(--real)}.q.add{border-color:var(--add)}
+.q .qt{font-weight:600}.q details summary{cursor:pointer;color:var(--acc);font-size:.92em;margin-top:4px}
+.q .ans{padding:8px 0 0}.hideans .q details{display:none}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;position:sticky;top:52px;z-index:5}
+.toolbar input,.toolbar select{font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
+.toc{columns:2;column-gap:30px}.toc a{display:block;text-decoration:none}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.note{background:var(--tag);border-radius:8px;padding:10px 14px}
+.step{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;background:var(--card)}
+.step.hidden{display:none}.step .meta{color:var(--muted);font-size:.85em}
+.timer{font-variant-numeric:tabular-nums;font-size:1.4em;font-weight:700}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:6px;padding:4px 12px;cursor:pointer}
+button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+.markmap{position:relative;height:560px;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:10px 0}
+.markmap>svg{width:100%;height:100%}
+.week{display:grid;grid-template-columns:70px 1fr;gap:10px}.week .wn{font-weight:700;color:var(--acc)}
+.done{opacity:.55}ul.tight{margin:.2em 0;padding-left:1.2em}
+.bar{height:10px;background:var(--tag);border-radius:5px;overflow:hidden;display:flex}.bar span{display:block;height:100%}
+footer{color:var(--muted);font-size:.85em;margin-top:60px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:700px){.toc{columns:1}.toolbar{top:0;position:static}}
+</style></head><body>
+<header class="top"><nav><span class="brand">LLM 推理 / AI Infra 面试指南</span><a href="index.html">首页</a><a href="interviewer.html">面试场景（一问一答）</a><a href="people.html">按面试者</a><a href="interview.html">按专题</a><a href="mock.html">模拟面试与实战</a><a href="study-plan.html" class="on">知识地图与学习计划</a></nav></header>
+<main><h1>知识地图与学习计划</h1>
+<p class="lead">把所有面经题目归纳成知识范围（思维导图可拖动、缩放、点击折叠），再排成 12 周的学习计划。每周 15–20 小时；在职的话拉长到 16–20 周。</p>
+<h2>思维导图</h2><h3 id="mm-all">总览：LLM 推理 / AI Infra 面试知识地图</h3><div class="markmap"><script type="text/template">
+---
+markmap:
+  initialExpandLevel: 3
+  maxWidth: 260
+---
+# LLM 推理与 AI Infra
+## 推理基础
+- Prefill / Decode 与 roofline
+- TTFT / TPOT / 吞吐 / goodput
+- KV Cache 大小、显存组成
+- FLOPs 估算、shape 推导
+## 模型结构
+- MHA / MQA / GQA / MLA
+- RoPE、RMSNorm、SwiGLU
+- MoE：路由、负载均衡、共享专家
+- 稀疏注意力（DSA）、线性注意力
+## 推理引擎
+- PagedAttention、continuous batching
+- Chunked prefill、调度与抢占
+- 前缀缓存：block hash vs RadixAttention
+- vLLM V1、SGLang overlap scheduler
+- 结构化输出、多 LoRA、多模态
+## 加速技术
+- 量化：W/A/KV，AWQ、GPTQ、SmoothQuant、FP8、FP4
+- 投机解码：EAGLE、Medusa、n-gram、MTP
+- KV 压缩：低精度、token 淘汰、稀疏注意力、分层存储
+- CUDA Graph、算子融合、torch.compile
+## 分布式与部署
+- TP / PP / DP / CP / EP
+- 长上下文：AllGather vs Ring Attention、Chunked PP
+- 集合通信与通信量计算
+- PD 分离、Mooncake、AF 分离
+- DBO 计算通信重叠、EPLB
+## GPU 与算子
+- SM、warp、内存层次、Tensor Core、TMA
+- GEMM / GEMV 优化
+- FlashAttention 1/2/3、FlashDecoding
+- Triton / CUDA 手撕：直方图、scan、GEMM、reduce
+- 显存分配器、算子融合判断、Ampere→Hopper 迁移
+## 稳定性与服务化
+- OOM、hang、NCCL 超时排查
+- 限流、降级、流式、abort
+- 压测与 SLO
+## GPU 调度与云平台
+- device plugin、GPU Operator、DRA
+- MIG / MPS / 时间片 / HAMi
+- Gang 调度、Volcano、Kueue、拓扑感知
+- 弹性扩缩容、冷启动、故障隔离
+## 系统设计
+- 大规模 LLM Serving
+- 模型路由（快 / 便宜）
+- MaaS 多租户平台
+- RAG、Agent 平台</script></div><details><summary>文字版（导图加载不出来时看这里）</summary><ul class='tight'><li>LLM 推理与 AI Infra<ul class='tight'><li>推理基础<ul class='tight'><li>Prefill / Decode 与 roofline</li></ul><ul class='tight'><li>TTFT / TPOT / 吞吐 / goodput</li></ul><ul class='tight'><li>KV Cache 大小、显存组成</li></ul><ul class='tight'><li>FLOPs 估算、shape 推导</li></ul></li></ul><ul class='tight'><li>模型结构<ul class='tight'><li>MHA / MQA / GQA / MLA</li></ul><ul class='tight'><li>RoPE、RMSNorm、SwiGLU</li></ul><ul class='tight'><li>MoE：路由、负载均衡、共享专家</li></ul><ul class='tight'><li>稀疏注意力（DSA）、线性注意力</li></ul></li></ul><ul class='tight'><li>推理引擎<ul class='tight'><li>PagedAttention、continuous batching</li></ul><ul class='tight'><li>Chunked prefill、调度与抢占</li></ul><ul class='tight'><li>前缀缓存：block hash vs RadixAttention</li></ul><ul class='tight'><li>vLLM V1、SGLang overlap scheduler</li></ul><ul class='tight'><li>结构化输出、多 LoRA、多模态</li></ul></li></ul><ul class='tight'><li>加速技术<ul class='tight'><li>量化：W/A/KV，AWQ、GPTQ、SmoothQuant、FP8、FP4</li></ul><ul class='tight'><li>投机解码：EAGLE、Medusa、n-gram、MTP</li></ul><ul class='tight'><li>KV 压缩：低精度、token 淘汰、稀疏注意力、分层存储</li></ul><ul class='tight'><li>CUDA Graph、算子融合、torch.compile</li></ul></li></ul><ul class='tight'><li>分布式与部署<ul class='tight'><li>TP / PP / DP / CP / EP</li></ul><ul class='tight'><li>长上下文：AllGather vs Ring Attention、Chunked PP</li></ul><ul class='tight'><li>集合通信与通信量计算</li></ul><ul class='tight'><li>PD 分离、Mooncake、AF 分离</li></ul><ul class='tight'><li>DBO 计算通信重叠、EPLB</li></ul></li></ul><ul class='tight'><li>GPU 与算子<ul class='tight'><li>SM、warp、内存层次、Tensor Core、TMA</li></ul><ul class='tight'><li>GEMM / GEMV 优化</li></ul><ul class='tight'><li>FlashAttention 1/2/3、FlashDecoding</li></ul><ul class='tight'><li>Triton / CUDA 手撕：直方图、scan、GEMM、reduce</li></ul><ul class='tight'><li>显存分配器、算子融合判断、Ampere→Hopper 迁移</li></ul></li></ul><ul class='tight'><li>稳定性与服务化<ul class='tight'><li>OOM、hang、NCCL 超时排查</li></ul><ul class='tight'><li>限流、降级、流式、abort</li></ul><ul class='tight'><li>压测与 SLO</li></ul></li></ul><ul class='tight'><li>GPU 调度与云平台<ul class='tight'><li>device plugin、GPU Operator、DRA</li></ul><ul class='tight'><li>MIG / MPS / 时间片 / HAMi</li></ul><ul class='tight'><li>Gang 调度、Volcano、Kueue、拓扑感知</li></ul><ul class='tight'><li>弹性扩缩容、冷启动、故障隔离</li></ul></li></ul><ul class='tight'><li>系统设计<ul class='tight'><li>大规模 LLM Serving</li></ul><ul class='tight'><li>模型路由（快 / 便宜）</li></ul><ul class='tight'><li>MaaS 多租户平台</li></ul><ul class='tight'><li>RAG、Agent 平台</li></ul></li></ul></li></ul></details><h3 id="mm-engine">推理引擎：vLLM 与 SGLang</h3><div class="markmap"><script type="text/template">
+---
+markmap:
+  initialExpandLevel: 3
+  maxWidth: 260
+---
+# 推理引擎
+## KV 管理
+- 分页：block table、block_size
+- 引用计数、写时复制
+- 抢占：recompute / swap
+- 分层存储：GPU → CPU → SSD
+## 调度
+- Continuous batching
+- Token budget：max_num_batched_tokens
+- Chunked prefill（混批）
+- Cache-aware 调度（最长前缀优先）
+- CPU 与 GPU 重叠（overlap / 异步调度）
+## 前缀缓存
+- vLLM：块级链式哈希 + LRU
+- SGLang：Radix tree，token 粒度
+- 多模态：图像哈希占位
+## 执行
+- CUDA Graph（按 batch 预捕获）
+- torch.compile、分段图
+- Attention 后端：FlashAttention、FlashInfer、FlashMLA
+- 采样：top-k / top-p、约束解码
+## 扩展
+- 新模型接入：模型类、权重加载、注册
+- 多 LoRA：SGMV / Punica
+- 投机解码：草稿、验证、KV 回滚
+- PD 分离：KV connector、传输引擎
+## 面试必会的源码路径
+- 请求从 API 到调度器到 worker 的完整链路
+- 一个 step 内发生了什么
+- 请求结束时资源如何释放</script></div><details><summary>文字版（导图加载不出来时看这里）</summary><ul class='tight'><li>推理引擎<ul class='tight'><li>KV 管理<ul class='tight'><li>分页：block table、block_size</li></ul><ul class='tight'><li>引用计数、写时复制</li></ul><ul class='tight'><li>抢占：recompute / swap</li></ul><ul class='tight'><li>分层存储：GPU → CPU → SSD</li></ul></li></ul><ul class='tight'><li>调度<ul class='tight'><li>Continuous batching</li></ul><ul class='tight'><li>Token budget：max_num_batched_tokens</li></ul><ul class='tight'><li>Chunked prefill（混批）</li></ul><ul class='tight'><li>Cache-aware 调度（最长前缀优先）</li></ul><ul class='tight'><li>CPU 与 GPU 重叠（overlap / 异步调度）</li></ul></li></ul><ul class='tight'><li>前缀缓存<ul class='tight'><li>vLLM：块级链式哈希 + LRU</li></ul><ul class='tight'><li>SGLang：Radix tree，token 粒度</li></ul><ul class='tight'><li>多模态：图像哈希占位</li></ul></li></ul><ul class='tight'><li>执行<ul class='tight'><li>CUDA Graph（按 batch 预捕获）</li></ul><ul class='tight'><li>torch.compile、分段图</li></ul><ul class='tight'><li>Attention 后端：FlashAttention、FlashInfer、FlashMLA</li></ul><ul class='tight'><li>采样：top-k / top-p、约束解码</li></ul></li></ul><ul class='tight'><li>扩展<ul class='tight'><li>新模型接入：模型类、权重加载、注册</li></ul><ul class='tight'><li>多 LoRA：SGMV / Punica</li></ul><ul class='tight'><li>投机解码：草稿、验证、KV 回滚</li></ul><ul class='tight'><li>PD 分离：KV connector、传输引擎</li></ul></li></ul><ul class='tight'><li>面试必会的源码路径<ul class='tight'><li>请求从 API 到调度器到 worker 的完整链路</li></ul><ul class='tight'><li>一个 step 内发生了什么</li></ul><ul class='tight'><li>请求结束时资源如何释放</li></ul></li></ul></li></ul></details><h3 id="mm-dist">分布式推理与大规模部署</h3><div class="markmap"><script type="text/template">
+---
+markmap:
+  initialExpandLevel: 3
+  maxWidth: 260
+---
+# 分布式推理
+## 并行策略
+- TP：列并行 + 行并行，每层 2 次 all-reduce
+- PP：stage、micro-batch、气泡
+- DP：多副本，DP-attention
+- CP：ring attention、zigzag
+- EP：dispatch / combine all-to-all
+## 通信
+- all-reduce = reduce-scatter + all-gather
+- ring vs tree，NVLink vs IB
+- 通信量公式与瓶颈判断
+- 计算通信重叠（DBO、按层流水）
+## MoE 部署
+- EPLB 冗余专家
+- 节点受限路由
+- Grouped GEMM、DeepEP
+## 解耦架构
+- PD 分离：KV 传输、P/D 配比
+- Mooncake：以 KV 为中心的调度
+- AF 分离：attention 与专家分开扩
+- 异构部署：prefill 算力卡、decode 带宽卡
+## DeepSeek 推理系统
+- prefill EP32 / decode EP144 量级
+- 双 micro-batch 重叠
+- MLA + DP-attention</script></div><details><summary>文字版（导图加载不出来时看这里）</summary><ul class='tight'><li>分布式推理<ul class='tight'><li>并行策略<ul class='tight'><li>TP：列并行 + 行并行，每层 2 次 all-reduce</li></ul><ul class='tight'><li>PP：stage、micro-batch、气泡</li></ul><ul class='tight'><li>DP：多副本，DP-attention</li></ul><ul class='tight'><li>CP：ring attention、zigzag</li></ul><ul class='tight'><li>EP：dispatch / combine all-to-all</li></ul></li></ul><ul class='tight'><li>通信<ul class='tight'><li>all-reduce = reduce-scatter + all-gather</li></ul><ul class='tight'><li>ring vs tree，NVLink vs IB</li></ul><ul class='tight'><li>通信量公式与瓶颈判断</li></ul><ul class='tight'><li>计算通信重叠（DBO、按层流水）</li></ul></li></ul><ul class='tight'><li>MoE 部署<ul class='tight'><li>EPLB 冗余专家</li></ul><ul class='tight'><li>节点受限路由</li></ul><ul class='tight'><li>Grouped GEMM、DeepEP</li></ul></li></ul><ul class='tight'><li>解耦架构<ul class='tight'><li>PD 分离：KV 传输、P/D 配比</li></ul><ul class='tight'><li>Mooncake：以 KV 为中心的调度</li></ul><ul class='tight'><li>AF 分离：attention 与专家分开扩</li></ul><ul class='tight'><li>异构部署：prefill 算力卡、decode 带宽卡</li></ul></li></ul><ul class='tight'><li>DeepSeek 推理系统<ul class='tight'><li>prefill EP32 / decode EP144 量级</li></ul><ul class='tight'><li>双 micro-batch 重叠</li></ul><ul class='tight'><li>MLA + DP-attention</li></ul></li></ul></li></ul></details><h3 id="mm-gpu">GPU 体系结构与算子开发</h3><div class="markmap"><script type="text/template">
+---
+markmap:
+  initialExpandLevel: 3
+  maxWidth: 260
+---
+# GPU 与算子
+## 硬件
+- SM、warp、occupancy
+- 寄存器 → 共享内存/L1 → L2 → HBM
+- Tensor Core：WGMMA、FP8、FP4
+- TMA、thread block cluster
+- NVLink / NVSwitch / PCIe
+## 性能模型
+- roofline、算术强度
+- compute / memory / latency / launch bound
+- wave quantization、split-K
+## 关键算子
+- GEMM：分块、流水、swizzle
+- GEMV：向量化、warp 规约
+- softmax / layernorm / rmsnorm 融合
+- FlashAttention 1/2/3、FlashDecoding
+- 量化 GEMM：Marlin、FP8 block scale
+## 工具
+- Nsight Systems：时间线
+- Nsight Compute：SOL、stall
+- compute-sanitizer：越界与竞争
+- torch.profiler
+## 编程方式
+- CUDA C++、warp shuffle、原子操作
+- Triton：block 编程、autotune
+- CUTLASS / CuTe</script></div><details><summary>文字版（导图加载不出来时看这里）</summary><ul class='tight'><li>GPU 与算子<ul class='tight'><li>硬件<ul class='tight'><li>SM、warp、occupancy</li></ul><ul class='tight'><li>寄存器 → 共享内存/L1 → L2 → HBM</li></ul><ul class='tight'><li>Tensor Core：WGMMA、FP8、FP4</li></ul><ul class='tight'><li>TMA、thread block cluster</li></ul><ul class='tight'><li>NVLink / NVSwitch / PCIe</li></ul></li></ul><ul class='tight'><li>性能模型<ul class='tight'><li>roofline、算术强度</li></ul><ul class='tight'><li>compute / memory / latency / launch bound</li></ul><ul class='tight'><li>wave quantization、split-K</li></ul></li></ul><ul class='tight'><li>关键算子<ul class='tight'><li>GEMM：分块、流水、swizzle</li></ul><ul class='tight'><li>GEMV：向量化、warp 规约</li></ul><ul class='tight'><li>softmax / layernorm / rmsnorm 融合</li></ul><ul class='tight'><li>FlashAttention 1/2/3、FlashDecoding</li></ul><ul class='tight'><li>量化 GEMM：Marlin、FP8 block scale</li></ul></li></ul><ul class='tight'><li>工具<ul class='tight'><li>Nsight Systems：时间线</li></ul><ul class='tight'><li>Nsight Compute：SOL、stall</li></ul><ul class='tight'><li>compute-sanitizer：越界与竞争</li></ul><ul class='tight'><li>torch.profiler</li></ul></li></ul><ul class='tight'><li>编程方式<ul class='tight'><li>CUDA C++、warp shuffle、原子操作</li></ul><ul class='tight'><li>Triton：block 编程、autotune</li></ul><ul class='tight'><li>CUTLASS / CuTe</li></ul></li></ul></li></ul></details><h3 id="mm-sched">GPU 管理调度与云原生平台</h3><div class="markmap"><script type="text/template">
+---
+markmap:
+  initialExpandLevel: 3
+  maxWidth: 260
+---
+# GPU 调度与云平台
+## 设备接入
+- device plugin：ListAndWatch / Allocate
+- nvidia-container-toolkit
+- GPU Operator：驱动、DCGM、MIG manager
+- DRA：ResourceClaim
+## GPU 共享
+- MIG：硬隔离、固定规格
+- MPS：共享 SM、弱隔离
+- 时间片：无显存隔离
+- 软件虚拟化：HAMi、cGPU
+## 调度
+- Gang：Volcano PodGroup、Kueue 作业准入
+- 队列、配额、借用、抢占
+- 拓扑感知：NVLink 域、NUMA、RDMA 轨道
+- binpack 与 spread
+## 弹性与成本
+- 按排队 / KV 使用率扩缩容
+- 冷启动：镜像、权重分发、预热
+- 潮汐复用：在线推理与离线任务
+## 可靠性
+- XID 错误、ECC、NVLink 错误
+- 慢节点检测、自动隔离
+- 训练检查点与恢复
+## 云产品
+- 阿里云：PAI、ACK 灵骏
+- 火山引擎：机器学习平台、方舟、EIC
+- Google：GKE GPU/TPU、Cloud TPU、XLA</script></div><details><summary>文字版（导图加载不出来时看这里）</summary><ul class='tight'><li>GPU 调度与云平台<ul class='tight'><li>设备接入<ul class='tight'><li>device plugin：ListAndWatch / Allocate</li></ul><ul class='tight'><li>nvidia-container-toolkit</li></ul><ul class='tight'><li>GPU Operator：驱动、DCGM、MIG manager</li></ul><ul class='tight'><li>DRA：ResourceClaim</li></ul></li></ul><ul class='tight'><li>GPU 共享<ul class='tight'><li>MIG：硬隔离、固定规格</li></ul><ul class='tight'><li>MPS：共享 SM、弱隔离</li></ul><ul class='tight'><li>时间片：无显存隔离</li></ul><ul class='tight'><li>软件虚拟化：HAMi、cGPU</li></ul></li></ul><ul class='tight'><li>调度<ul class='tight'><li>Gang：Volcano PodGroup、Kueue 作业准入</li></ul><ul class='tight'><li>队列、配额、借用、抢占</li></ul><ul class='tight'><li>拓扑感知：NVLink 域、NUMA、RDMA 轨道</li></ul><ul class='tight'><li>binpack 与 spread</li></ul></li></ul><ul class='tight'><li>弹性与成本<ul class='tight'><li>按排队 / KV 使用率扩缩容</li></ul><ul class='tight'><li>冷启动：镜像、权重分发、预热</li></ul><ul class='tight'><li>潮汐复用：在线推理与离线任务</li></ul></li></ul><ul class='tight'><li>可靠性<ul class='tight'><li>XID 错误、ECC、NVLink 错误</li></ul><ul class='tight'><li>慢节点检测、自动隔离</li></ul><ul class='tight'><li>训练检查点与恢复</li></ul></li></ul><ul class='tight'><li>云产品<ul class='tight'><li>阿里云：PAI、ACK 灵骏</li></ul><ul class='tight'><li>火山引擎：机器学习平台、方舟、EIC</li></ul><ul class='tight'><li>Google：GKE GPU/TPU、Cloud TPU、XLA</li></ul></li></ul></li></ul></details>
+<h2>面经覆盖统计</h2><p class="lead">绿色 = 面经原题，黄色 = 补充题。原题多的专题是面试高频区，优先复习。</p>
+<table><tr><th>专题</th><th>原题</th><th>补充</th><th></th></tr><tr><td><a href="interview.html#basics">一、LLM 推理基础与性能模型</a></td><td>19</td><td>0</td><td style="width:40%"><div class="bar"><span style="width:68%;background:var(--real)"></span><span style="width:0%;background:var(--add)"></span></div></td></tr><tr><td><a href="interview.html#attn">二、注意力变体、KV 压缩与 FlashAttention</a></td><td>16</td><td>0</td><td style="width:40%"><div class="bar"><span style="width:57%;background:var(--real)"></span><span style="width:0%;background:var(--add)"></span></div></td></tr><tr><td><a href="interview.html#engine">三、推理引擎：vLLM / SGLang 内核与调度</a></td><td>19</td><td>2</td><td style="width:40%"><div class="bar"><span style="width:68%;background:var(--real)"></span><span style="width:7%;background:var(--add)"></span></div></td></tr><tr><td><a href="interview.html#dist">四、分布式推理：TP / PP / DP / EP / CP、通信与 PD 分离</a></td><td>28</td><td>0</td><td style="width:40%"><div class="bar"><span style="width:100%;background:var(--real)"></span><span style="width:0%;background:var(--add)"></span></div></td></tr><tr><td><a href="interview.html#spec">五、投机解码与 MTP</a></td><td>3</td><td>1</td><td style="width:40%"><div class="bar"><span style="width:11%;background:var(--real)"></span><span style="width:4%;background:var(--add)"></span></div></td></tr><tr><td><a href="interview.html#quant">六、量化</a></td><td>13</td><td>0</td><td style="width:40%"><div class="bar"><span style="width:46%;background:var(--real)"></span><span style="width:0%;background:var(--add)"></span></div></td></tr><tr><td><a href="interview.html#gpu">七、GPU 体系结构与 CUDA / Triton 算子</a></td><td>25</td><td>0</td><td style="width:40%"><div class="bar"><span style="width:89%;background:var(--real)"></span><span style="width:0%;background:var(--add)"></span></div></td></tr><tr><td><a href="interview.html#stability">八、线上稳定性与故障排查</a></td><td>11</td><td>0</td><td style="width:40%"><div class="bar"><span style="width:39%;background:var(--real)"></span><span style="width:0%;background:var(--add)"></span></div></td></tr><tr><td><a href="interview.html#sysdesign">九、系统设计：LLM Serving 与云平台</a></td><td>9</td><td>1</td><td style="width:40%"><div class="bar"><span style="width:32%;background:var(--real)"></span><span style="width:4%;background:var(--add)"></span></div></td></tr><tr><td><a href="interview.html#sched">十、GPU 管理调度与云原生平台</a></td><td>2</td><td>8</td><td style="width:40%"><div class="bar"><span style="width:7%;background:var(--real)"></span><span style="width:29%;background:var(--add)"></span></div></td></tr><tr><td><a href="interview.html#rl">十一、后训练 / RL Infra（延伸方向）</a></td><td>8</td><td>0</td><td style="width:40%"><div class="bar"><span style="width:29%;background:var(--real)"></span><span style="width:0%;background:var(--add)"></span></div></td></tr><tr><td><a href="interview.html#coding">十二、手撕代码（算法题）</a></td><td>14</td><td>0</td><td style="width:40%"><div class="bar"><span style="width:50%;background:var(--real)"></span><span style="width:0%;background:var(--add)"></span></div></td></tr></table>
+<h3>各公司出现的原题数</h3><table><tr><th>公司</th><th>题数</th></tr><tr><td>公司未注明</td><td>56</td></tr><tr><td>字节跳动</td><td>22</td></tr><tr><td>某互联网二线公司</td><td>20</td></tr><tr><td>京东</td><td>17</td></tr><tr><td>百度</td><td>16</td></tr><tr><td>蚂蚁集团</td><td>10</td></tr><tr><td>Google</td><td>9</td></tr><tr><td>阿里巴巴</td><td>9</td></tr><tr><td>AI infra 小厂</td><td>8</td></tr><tr><td>腾讯</td><td>7</td></tr><tr><td>月之暗面</td><td>6</td></tr><tr><td>美团</td><td>6</td></tr><tr><td>多家</td><td>5</td></tr><tr><td>小红书</td><td>5</td></tr><tr><td>中国电信 TeleAI</td><td>5</td></tr><tr><td>DeepSeek</td><td>4</td></tr><tr><td>MiniMax</td><td>4</td></tr><tr><td>卓驭科技</td><td>3</td></tr><tr><td>阿里云</td><td>3</td></tr><tr><td>上海 AI Lab</td><td>3</td></tr><tr><td>OPPO</td><td>2</td></tr><tr><td>智谱</td><td>2</td></tr><tr><td>快手</td><td>1</td></tr><tr><td>xAI</td><td>1</td></tr></table>
+<h2>12 周学习计划</h2><p class="lead">勾选“完成”会记在你的浏览器里。每周末用对应的模拟面试检验。</p><div class="card week" data-w="1"><div class="wn">第 1 周<br><label><input type="checkbox"> 完成</label></div><div><b>推理基础与性能模型</b>
+<p><b>学：</b>Transformer 推理全流程与 shape；roofline、prefill/decode 瓶颈；KV Cache 与显存估算；GPU 体系结构入门</p><p><b>做：</b>L2 计算器；手算 3 个模型的 KV 与 TPOT 下界</p><p><b>读：</b>《Attention Is All You Need》；NVIDIA Hopper 架构白皮书（SM 与内存层次部分）</p><p><b>产出：</b>能 5 分钟讲清 prefill/decode 差异并当场算 KV</p></div></div><div class="card week" data-w="2"><div class="wn">第 2 周<br><label><input type="checkbox"> 完成</label></div><div><b>CUDA / Triton 与 FlashAttention</b>
+<p><b>学：</b>CUDA 编程模型、合并访存、共享内存；Triton 基础；online softmax、FlashAttention 1/2/3、FlashDecoding</p><p><b>做：</b>L3 三个 kernel；CUDA 版 softmax + warp shuffle</p><p><b>读：</b>FlashAttention 1/2/3 论文；Triton 官方教程（softmax、layernorm、matmul）</p><p><b>产出：</b>白板写出 online softmax 和 FA 的分块循环</p></div></div><div class="card week" data-w="3"><div class="wn">第 3 周<br><label><input type="checkbox"> 完成</label></div><div><b>vLLM：PagedAttention 与调度</b>
+<p><b>学：</b>PagedAttention、block table；continuous batching、chunked prefill；V1 调度器、抢占、前缀缓存</p><p><b>做：</b>L1 跑通 vLLM 并压测；L5 分页分配器；读 vLLM V1 调度器与 KV cache manager 源码</p><p><b>读：</b>PagedAttention（SOSP'23）；Orca（OSDI'22）；Sarathi-Serve（OSDI'24）</p><p><b>产出：</b>画出一个请求在 vLLM 里的完整生命周期</p></div></div><div class="card week" data-w="4"><div class="wn">第 4 周<br><label><input type="checkbox"> 完成</label></div><div><b>SGLang：RadixAttention 与运行时</b>
+<p><b>学：</b>RadixAttention、cache-aware 调度；overlap scheduler；结构化输出、多模态、TP 下 ViT 复用</p><p><b>做：</b>L1 跑通 SGLang，与 vLLM 对比；L5 的 radix cache 部分；读 SGLang scheduler 与 radix cache 源码</p><p><b>读：</b>SGLang 论文（NeurIPS'24）；SGLang 官方博客（大规模 EP、PD 分离部署）</p><p><b>产出：</b>说清 vLLM 与 SGLang 的 5 个实质差异</p></div></div><div class="card week" data-w="5"><div class="wn">第 5 周<br><label><input type="checkbox"> 完成</label></div><div><b>量化</b>
+<p><b>学：</b>LLM.int8、SmoothQuant、AWQ、GPTQ；FP8（E4M3/E5M2）、MXFP4、NVFP4；W4A16 kernel 原理、FP8 KV</p><p><b>做：</b>用 AWQ/GPTQ/FP8 量化同一模型，测精度（自选评测集）和吞吐；L1 中打开 FP8 KV 重测</p><p><b>读：</b>AWQ、GPTQ、SmoothQuant 论文</p><p><b>产出：</b>能按场景推荐量化方案并给出自己的实测数字</p></div></div><div class="card week" data-w="6"><div class="wn">第 6 周<br><label><input type="checkbox"> 完成</label></div><div><b>投机解码与 MTP</b>
+<p><b>学：</b>拒绝采样与无损性证明；Medusa、EAGLE 1/2/3、n-gram、lookahead；MTP、接受率与加速比、高并发下的收益</p><p><b>做：</b>L6；在 SGLang 或 vLLM 打开 EAGLE 投机解码，测不同并发下加速比</p><p><b>读：</b>Fast Inference via Speculative Decoding（2023）；EAGLE 系列论文；DeepSeek-V3 技术报告（MTP 部分）</p><p><b>产出：</b>推导期望产出公式，并解释为什么高并发下收益下降</p></div></div><div class="card week" data-w="7"><div class="wn">第 7 周<br><label><input type="checkbox"> 完成</label></div><div><b>分布式并行与通信</b>
+<p><b>学：</b>Megatron TP、PP、CP、DP；NCCL 集合通信与算法；通信量计算与瓶颈判断</p><p><b>做：</b>L8；用 TP=1/2/4 部署同一模型，记录延迟与吞吐</p><p><b>读：</b>Megatron-LM 论文；Ring Attention 论文</p><p><b>产出：</b>现场算任意配置下的通信量，完成模拟 2</p></div></div><div class="card week" data-w="8"><div class="wn">第 8 周<br><label><input type="checkbox"> 完成</label></div><div><b>MoE、MLA 与解耦架构</b>
+<p><b>学：</b>EP dispatch/combine、EPLB、DeepEP；MLA 与矩阵吸收、DSA；PD 分离、Mooncake、AF 分离、DBO</p><p><b>做：</b>L10（条件允许时）；手推 MLA 矩阵吸收</p><p><b>读：</b>DeepSeek-V2/V3 技术报告；DeepSeek-V3.2 报告（DSA）；DistServe（OSDI'24）；Mooncake（FAST'25）</p><p><b>产出：</b>讲清 DeepSeek 推理系统的部署方式，完成模拟 6</p></div></div><div class="card week" data-w="9"><div class="wn">第 9 周<br><label><input type="checkbox"> 完成</label></div><div><b>Profiling 与稳定性</b>
+<p><b>学：</b>Nsight Systems / Compute；CUDA Graph 原理与坑；hang、NCCL 超时、OOM 的排查方法</p><p><b>做：</b>L7；故意制造 OOM、死锁并排查</p><p><b>读：</b>Nsight 官方用户指南；PyTorch CUDA 内存管理文档</p><p><b>产出：</b>完成模拟 3，写一份自己的排查清单</p></div></div><div class="card week" data-w="10"><div class="wn">第 10 周<br><label><input type="checkbox"> 完成</label></div><div><b>GPU 调度与云原生平台</b>
+<p><b>学：</b>device plugin、GPU Operator、DRA；MIG/MPS/时间片/HAMi；Volcano、Kueue、拓扑感知、弹性扩缩容</p><p><b>做：</b>L9 全部步骤</p><p><b>读：</b>Kubernetes 设备插件与 DRA 文档；Volcano、Kueue 文档；目标公司的云平台技术博客</p><p><b>产出：</b>完成模拟 7，能用自己测到的冷启动数字回答弹性问题</p></div></div><div class="card week" data-w="11"><div class="wn">第 11 周<br><label><input type="checkbox"> 完成</label></div><div><b>系统设计</b>
+<p><b>学：</b>LLM Serving 设计框架：澄清 → 估算 → 架构 → 深挖 → 权衡；MaaS 多租户、模型路由、RAG/Agent 平台</p><p><b>做：</b>每天一道设计题，按模拟 5 的结构自讲 30 分钟并录音复盘</p><p><b>读：</b>Google SRE 书中关于负载均衡与过载的章节</p><p><b>产出：</b>完成模拟 5，英文版至少练 2 次</p></div></div><div class="card week" data-w="12"><div class="wn">第 12 周<br><label><input type="checkbox"> 完成</label></div><div><b>冲刺与定向准备</b>
+<p><b>学：</b>把项目用 STAR 写成 3 个 2 分钟故事，每个都带数字；按目标公司补针对性内容（见下表）</p><p><b>做：</b>7 场模拟面试全部做一遍并打分；LeetCode 高频 100 题过一遍</p><p><b>读：</b>目标公司近 3 个月的新面经（牛客、一亩三分地）</p><p><b>产出：</b>每场模拟面试自评都达到“合格”以上</p></div></div>
+<h2>各公司侧重点</h2><table><tr><th>公司</th><th>从面经看到的侧重</th><th>依据</th></tr><tr><td><b>字节跳动</b></td><td>项目深挖（FP8、profile 数字）、GPU 微架构开放题、PagedAttention/前缀缓存、AI Infra 后端基础（GIL、IPC、all-reduce 开销、TP 切分）、LeetCode 中等题。Seed、火山引擎、Data 方向都有推理岗。</td><td><a class="tag cA" href="interview.html#src-BD1" title="字节 data AI infra 实习一面 · 一手面经，题目可见">字节跳动·BD1</a><a class="tag cA" href="interview.html#src-BD2" title="字节校招 AI infra 后端面经 · 一手面经，题目可见">字节跳动·BD2</a><a class="tag cA" href="interview.html#src-BD3" title="字节 AI Infra 实习面经 · 一手面经，题目可见">字节跳动·BD3</a><a class="tag cB" href="interview.html#src-BD4" title="AI Agent 研发 / AI 算力基础设施 27 秋招 · 一手，仅部分可见或只有话题">字节跳动·BD4</a></td></tr><tr><td><b>阿里巴巴 / 阿里云</b></td><td>二面偏真实故障排查（TP + CUDA Graph、多卡通信、数值确定性、KV 传输）；阿里云 AI Infra 也有偏 Agentic RL 训练的方向（verl、奖励设计）。可读 RTP-LLM 公开论文了解阿里自研推理引擎。</td><td><a class="tag cB" href="interview.html#src-AL1" title="阿里 AI Infra 二面 · 一手，仅部分可见或只有话题">阿里巴巴·AL1</a><a class="tag cA" href="interview.html#src-AL2" title="阿里云 AI Infra（Agentic RL）一面 · 一手面经，题目可见">阿里云·AL2</a></td></tr><tr><td><b>腾讯</b></td><td>混元推理团队一面整场问并行与通信量计算；还会有工程编码题。</td><td><a class="tag cA" href="interview.html#src-TX1" title="腾讯混元 AI Infra（推理）一面 · 一手面经，题目可见">腾讯·TX1</a></td></tr><tr><td><b>Google</b></td><td>一亩三分地上近一年 AI/ML Infra 岗位帖子的话题：model serving、LLM 基础、系统设计、流水线并行；题库站点出现：大规模 LLM serving、快/便宜模型选择、多 GPU 矩阵乘、GRPO 流水线并行；MLE 有“实现 MHA 类”。英文表达和系统设计框架很重要。</td><td><a class="tag cB" href="interview.html#src-GG1" title="Google AI/ML Infra SDE（Pass，题目需登录） · 一手，仅部分可见或只有话题">Google·GG1</a><a class="tag cB" href="interview.html#src-GG2" title="Google AI team SWE：model serving / LLM 基础 / 系统设计 · 一手，仅部分可见或只有话题">Google·GG2</a><a class="tag cB" href="interview.html#src-GG3" title="Google ML：流水线并行、KL、VAE、reward hacking · 一手，仅部分可见或只有话题">Google·GG3</a><a class="tag cB" href="interview.html#src-GG4" title="Google Senior：Building a Large-Scale LLM Serving System · 一手，仅部分可见或只有话题">Google·GG4</a><a class="tag cB" href="interview.html#src-GG5" title="Google ML 系统设计题库（Fast/Cheap 模型选择、多 GPU 矩阵乘、GRPO 流水线并行） · 一手，仅部分可见或只有话题">Google·GG5</a><a class="tag cB" href="interview.html#src-GG6" title="Google MLE：实现 MHA 类 + SOTA 模型问题 · 一手，仅部分可见或只有话题">Google·GG6</a><a class="tag cB" href="interview.html#src-GG7" title="Google AI Infrastructure Engineer（Gemini 内部 infra） · 一手，仅部分可见或只有话题">Google·GG7</a></td></tr><tr><td><b>DeepSeek</b></td><td>公开一手面经极少。能确认：单轮 1.5–2 小时、高强度、编程题按背景定制。二手笔试话题：手写 MHA、MoE 通信与负载均衡、PagedAttention 与投机解码、KV 压缩计算。重点准备 DeepSeek 自己的技术报告和开源仓库（FlashMLA、DeepEP、EPLB、3FS 等）。</td><td><a class="tag cC" href="interview.html#src-DS1" title="DeepSeek 大模型算法岗笔试帖（含广告，无法确认真实卷面） · 二手汇总/可信度较低">DeepSeek·DS1</a><a class="tag cC" href="interview.html#src-DS2" title="DeepSeek 笔试面试准备（流程二手转述） · 二手汇总/可信度较低">DeepSeek·DS2</a><a class="tag cC" href="interview.html#src-DS3" title="DeepSeek 专项调研：公开真题极少的说明 · 二手汇总/可信度较低">DeepSeek·DS3</a></td></tr><tr><td><b>月之暗面 / 京东 / 其他</b></td><td>月之暗面：推理两阶段、OOM 排查、MHA FLOPs、PagedAttention、FlashAttention、RMSNorm。京东：DeepSeek 部署、tree reduce、Mooncake、EP、PD 分离、GEMM vs GEMV。</td><td><a class="tag cB" href="interview.html#src-KM1" title="月之暗面 LLM 社招一面 · 一手，仅部分可见或只有话题">月之暗面·KM1</a><a class="tag cA" href="interview.html#src-JD1" title="京东大模型推理算法一面二面 · 一手面经，题目可见">京东·JD1</a></td></tr><tr><td><b>蚂蚁集团</b></td><td>AI Infra 实习三轮都很重推理基础：量化（AWQ 为何加速、W8A8 vs W4A16、均匀/非均匀）、profiling 工具与“算子值不值得优化”、图优化与算子融合、vLLM 调度与 KV 量化、多轮推理 OOM/随机崩溃排查；二面有 CUDA 直方图的逐步优化。</td><td><a class="tag cA" href="interview.html#src-ANT1" title="蚂蚁 AI Infra 暑期实习一面（量化、profiling、图优化、OOM 排查） · 一手面经，题目可见">蚂蚁集团·ANT1</a><a class="tag cA" href="interview.html#src-ANT2" title="蚂蚁 AI Infra 暑期实习二面（算子融合、W8A8 vs W4A16、CUDA 直方图） · 一手面经，题目可见">蚂蚁集团·ANT2</a><a class="tag cB" href="interview.html#src-ANT3" title="蚂蚁 AI Infra 暑期实习三面（只见摘要：重推理、量化、KV Cache、attention 基础） · 一手，仅部分可见或只有话题">蚂蚁集团·ANT3</a><a class="tag cB" href="interview.html#src-ANT4" title="蚂蚁大模型一面（MHA/MQA/GQA、MoE 路由） · 一手，仅部分可见或只有话题">蚂蚁集团·ANT4</a></td></tr><tr><td><b>百度</b></td><td>一面偏底层：FlashAttention 数学推导、显存分配器现场设计、Llama 算子流程、C++ 语言细节、CUDA 编程。二面（转载）偏长上下文分布式推理：CP / Ring Attention、CPP 与 PP 气泡、扩大 TP 的通信、MTP、DeepSeek V3.2/V4 架构、PD 分离 vs chunked prefill、TBO。</td><td><a class="tag cA" href="interview.html#src-BDU1" title="百度 AI Infra 实习一面（FlashAttention 推导、显存分配器设计、C++） · 一手面经，题目可见">百度·BDU1</a><a class="tag cC" href="interview.html#src-BDU2" title="百度 AI Infra 二面（CP/Ring Attention、Chunked PP、MTP、DeepSeek V3.2/V4 架构） · 二手汇总/可信度较低">百度·BDU2</a><a class="tag cC" href="interview.html#src-BDU3" title="百度一面 大模型训推（vLLM 源码、DeepSeek MoE、MLA、自动微分） · 二手汇总/可信度较低">百度·BDU3</a></td></tr><tr><td><b>美团 / 快手 / 智谱 / 小红书 / MiniMax</b></td><td>美团北斗：PD 分离、PagedAttention、CUDA prefix sum 与 GEMM 手撕。快手 Kstar：KV Cache 压缩方法。智谱：量化校准方法与 SmoothQuant 粒度。小红书 AI Infra（转载）：PCP 开销、CPP、长上下文 PP 负载均衡。MiniMax（转载）：大规模训练并行选择、慢节点、P99 调参顺序和实验矩阵。</td><td><a class="tag cA" href="interview.html#src-MT1" title="美团北斗 AI Infra 校招（PD 分离、PagedAttention、CUDA scan/GEMM 手撕） · 一手面经，题目可见">美团·MT1</a><a class="tag cB" href="interview.html#src-KS1" title="快手 Kstar 大模型训练/推理一面（KV Cache 压缩方法） · 一手，仅部分可见或只有话题">快手·KS1</a><a class="tag cA" href="interview.html#src-ZP1" title="智谱 AI Infra 一面（量化校准方法、SmoothQuant 粒度） · 一手面经，题目可见">智谱·ZP1</a><a class="tag cC" href="interview.html#src-XHS1" title="小红书 AI Infra 一面（PCP、CPP、长上下文 PP 负载均衡） · 二手汇总/可信度较低">小红书·XHS1</a><a class="tag cC" href="interview.html#src-XHS2" title="小红书智能客服一面（为什么只有 decoder-only 用 KV Cache） · 二手汇总/可信度较低">小红书·XHS2</a><a class="tag cC" href="interview.html#src-MM1" title="MiniMax 大模型算法二面（70B 并行选择、慢节点、P99 调参顺序） · 二手汇总/可信度较低">MiniMax·MM1</a></td></tr><tr><td><b>海外：xAI</b></td><td>一亩三分地帖子：补全 DP 和 FSDP 两种分布式矩阵乘的 starter code（队列模拟通信），二轮项目深挖加张量操作手写。和 Google 的“多 GPU 矩阵乘”题型相近。</td><td><a class="tag cB" href="interview.html#src-XAI1" title="xAI ML/Infra Engineer（补全 DP / FSDP 分布式矩阵乘） · 一手，仅部分可见或只有话题">xAI·XAI1</a></td></tr></table>
+<h2>面试前一周清单</h2><ul>
+<li>把自己项目的每个数字（基线、提升、测试条件）写在一页纸上，准备被追问“怎么测的”。</li>
+<li>能白板写：online softmax、MHA/GQA + KV Cache、一种 CUDA/Triton 归约 kernel、LRU。</li>
+<li>能当场算：KV 大小、decode 带宽下界、TP/EP 通信量、训练时间估算。</li>
+<li>能画：vLLM 请求生命周期、PD 分离数据流、EP dispatch/combine、K8s GPU 调度链路。</li>
+<li>做完至少 3 场模拟面试，平均自评 ≥ 3.5。</li></ul>
+
+<footer>更新于 2026-12-11。内容为个人学习整理，面经题目来自公开帖子并标注出处；答案要点、补充题、模拟面试的追问与评分标准为整理者所写，可能有错，欢迎对照原始资料。</footer>
+</main><script src="https://cdn.jsdelivr.net/npm/markmap-autoloader@0.18"></script><script>
+setTimeout(()=>{document.querySelectorAll('.markmap').forEach(d=>{if(!d.querySelector('svg')){d.style.display='none';const n=d.nextElementSibling;if(n&&n.tagName==='DETAILS')n.open=true;}});},5000);
+document.querySelectorAll('.week').forEach(c=>{const cb=c.querySelector('input'),k='llmguide-week-'+c.dataset.w;try{cb.checked=localStorage.getItem(k)==='1';}catch(e){}
+c.classList.toggle('done',cb.checked);cb.onchange=()=>{try{localStorage.setItem(k,cb.checked?'1':'0');}catch(e){}c.classList.toggle('done',cb.checked);};});
+</script></body></html>

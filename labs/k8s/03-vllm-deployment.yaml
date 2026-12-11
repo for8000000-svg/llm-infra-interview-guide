@@ -1,0 +1,44 @@
+# Lab 9-3：在 K8s 上部署 vLLM OpenAI 兼容服务。模型和参数按你的 GPU 调整；镜像标签建议固定到具体版本。
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vllm-qwen
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: vllm-qwen
+  template:
+    metadata:
+      labels:
+        app: vllm-qwen
+    spec:
+      containers:
+      - name: vllm
+        image: vllm/vllm-openai:latest
+        args: ["--model", "Qwen/Qwen2.5-7B-Instruct",
+               "--gpu-memory-utilization", "0.90",
+               "--max-model-len", "8192"]
+        ports:
+        - containerPort: 8000
+        readinessProbe:
+          httpGet: {path: /health, port: 8000}
+          initialDelaySeconds: 60
+          periodSeconds: 10
+        resources:
+          limits:
+            nvidia.com/gpu: 1
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: vllm-qwen
+  labels:
+    app: vllm-qwen
+spec:
+  selector:
+    app: vllm-qwen
+  ports:
+  - name: http
+    port: 8000
+    targetPort: 8000

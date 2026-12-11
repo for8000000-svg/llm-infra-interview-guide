@@ -1,0 +1,850 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>模拟面试与实战 · LLM 推理 / AI Infra 面试指南</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--muted:#5f6670;--line:#e3e0d8;--card:#fff;--acc:#b4532a;--acc2:#2f6f6a;--tag:#f1ede4;--real:#2f6f6a;--add:#8a6d1f}
+@media (prefers-color-scheme:dark){:root{--bg:#16181b;--fg:#e6e3dc;--muted:#a3a7ad;--line:#2d3136;--card:#1d2024;--acc:#e08a5f;--acc2:#6fb8b0;--tag:#272b30;--real:#6fb8b0;--add:#d8b75a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif}
+a{color:var(--acc)}code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em}
+pre{background:var(--tag);padding:12px;border-radius:8px;overflow:auto;line-height:1.45}
+header.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top nav{max-width:1100px;margin:auto;display:flex;gap:18px;align-items:center;padding:10px 20px;flex-wrap:wrap}
+header.top nav a{text-decoration:none;color:var(--fg);font-weight:500}header.top nav a.on{color:var(--acc)}
+header.top nav .brand{font-weight:700;margin-right:auto}
+main{max-width:1100px;margin:auto;padding:24px 20px 80px}
+h1{font-size:1.9em;line-height:1.3;margin:.2em 0 .4em}h2{margin-top:2em;padding-bottom:.3em;border-bottom:1px solid var(--line)}
+.lead{color:var(--muted);font-size:1.05em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.stat{font-size:2em;font-weight:700;color:var(--acc)}
+.tag{display:inline-block;background:var(--tag);border-radius:999px;padding:0 9px;font-size:.78em;margin:2px 4px 2px 0;color:var(--muted);text-decoration:none}
+.tag.real{color:var(--real);border:1px solid var(--real)}.tag.add{color:var(--add);border:1px solid var(--add)}
+.tag.cA{color:var(--real)}.tag.cC{opacity:.8}
+.q{border-left:3px solid var(--line);padding:6px 0 6px 14px;margin:14px 0}.q.real{border-color:var(--real)}.q.add{border-color:var(--add)}
+.q .qt{font-weight:600}.q details summary{cursor:pointer;color:var(--acc);font-size:.92em;margin-top:4px}
+.q .ans{padding:8px 0 0}.hideans .q details{display:none}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;position:sticky;top:52px;z-index:5}
+.toolbar input,.toolbar select{font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
+.toc{columns:2;column-gap:30px}.toc a{display:block;text-decoration:none}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.note{background:var(--tag);border-radius:8px;padding:10px 14px}
+.step{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;background:var(--card)}
+.step.hidden{display:none}.step .meta{color:var(--muted);font-size:.85em}
+.timer{font-variant-numeric:tabular-nums;font-size:1.4em;font-weight:700}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:6px;padding:4px 12px;cursor:pointer}
+button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+.markmap{position:relative;height:560px;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:10px 0}
+.markmap>svg{width:100%;height:100%}
+.week{display:grid;grid-template-columns:70px 1fr;gap:10px}.week .wn{font-weight:700;color:var(--acc)}
+.done{opacity:.55}ul.tight{margin:.2em 0;padding-left:1.2em}
+.bar{height:10px;background:var(--tag);border-radius:5px;overflow:hidden;display:flex}.bar span{display:block;height:100%}
+footer{color:var(--muted);font-size:.85em;margin-top:60px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:700px){.toc{columns:1}.toolbar{top:0;position:static}}
+</style></head><body>
+<header class="top"><nav><span class="brand">LLM 推理 / AI Infra 面试指南</span><a href="index.html">首页</a><a href="interviewer.html">面试场景（一问一答）</a><a href="people.html">按面试者</a><a href="interview.html">按专题</a><a href="mock.html" class="on">模拟面试与实战</a><a href="study-plan.html">知识地图与学习计划</a></nav></header>
+<main><h1>模拟面试与实战练习</h1>
+<p class="lead">8 场模拟面试按真实面经的风格和题目顺序编排；追问、考察点和评分标准由整理者撰写。建议找朋友扮演面试官，或自己限时口述并录音回听。自评分数只保存在你自己的浏览器里。</p>
+<div class="note"><b>怎么用：</b>点“开始计时”，一次只看一道题，先口头作答再展开追问和评分标准；整场结束看平均分，低于 3 分的题回到题库对应专题复习。</div>
+<ol><li><a href="#m1">模拟 1：字节 AI Infra 推理实习一面（45 分钟）</a></li><li><a href="#m2">模拟 2：腾讯混元式“并行专场”一面（50 分钟）</a></li><li><a href="#m3">模拟 3：阿里 AI Infra 二面——线上故障排查（40 分钟）</a></li><li><a href="#m4">模拟 4：推理引擎深挖快问快答（60 分钟，约 40 题）</a></li><li><a href="#m5">模拟 5：Google 风格系统设计——大规模 LLM Serving（45 分钟）</a></li><li><a href="#m6">模拟 6：DeepSeek 风格 MoE / MLA 深挖（90 分钟，推测性质）</a></li><li><a href="#m7">模拟 7：云平台 / GPU 调度方向（45 分钟，补充）</a></li><li><a href="#m8">模拟 8：蚂蚁 / 百度 / 美团风格 推理底层专场（60 分钟）</a></li></ol><section id="m1"><h2>模拟 1：字节 AI Infra 推理实习一面（45 分钟）</h2><p>风格：先深挖项目里的推理优化（框架、FP8、profile），再开放问 GPU 微架构，最后一道 LeetCode 中等题。面试官会一路追问“为什么”和“你测过吗”。</p><p>风格依据：<a class="tag cA" href="interview.html#src-BD1" title="字节 data AI infra 实习一面 · 一手面经，题目可见">字节跳动·BD1</a><a class="tag cA" href="interview.html#src-BD2" title="字节校招 AI infra 后端面经 · 一手面经，题目可见">字节跳动·BD2</a><a class="tag cA" href="interview.html#src-BD3" title="字节 AI Infra 实习面经 · 一手面经，题目可见">字节跳动·BD3</a></p>
+<div class="card"><span class="timer" data-min="45">45:00</span> <button class="pri" data-act="start">开始计时</button> <button data-act="next">下一题</button> <button data-act="all">显示全部题目</button> <button data-act="reset">重置</button> <span class="tag score"></span></div>
+<div class="steps"><div class="step" data-i="1"><div class="meta">第 1 题 · 建议 5 分钟</div><div class="qt"><b>自我介绍，挑一个推理优化项目讲：目标、你负责的部分、用的框架、结果数字。</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>基线是什么？怎么保证对比公平（同样的 batch、长度分布、卡）？</li><li>收益里有多少来自你的改动？</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>能否量化结果；能否说清自己的贡献边界。</p><p><b>好答案：</b>有基线、有指标（TTFT/TPOT/吞吐）、有测试条件；能主动说出没做好的地方。</p></details>
+<div>自评：<select data-key="m1-1"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div><div class="step hidden" data-i="2"><div class="meta">第 2 题 · 建议 8 分钟</div><div class="qt"><b>FP8 KV Cache 是怎么设置的？FP8 在 prefill 阶段有多少收益？</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>scale 从哪来？默认 1.0 有什么风险？</li><li>decode 阶段收益来自哪里？</li><li>精度怎么验证的？</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>区分 compute bound 和 memory bound 的收益来源。</p><p><b>好答案：</b>答出 prefill 吃算力翻倍、decode 吃带宽减半，给出实测数字和评测集。</p></details>
+<div>自评：<select data-key="m1-2"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div><div class="step hidden" data-i="3"><div class="meta">第 3 题 · 建议 8 分钟</div><div class="qt"><b>你用什么工具 profile？怎么定位到瓶颈的？</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>nsys 时间线上 GPU 有空隙说明什么？</li><li>ncu 里你看哪几个指标？</li><li>除了 compute/memory bound 还有哪些 bound？</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>是否真的用过工具；是否有从系统到 kernel 的定位方法。</p><p><b>好答案：</b>能讲 launch bound / 通信 bound / 同步 bound，并给出对应手段（CUDA Graph、融合、重叠）。</p></details>
+<div>自评：<select data-key="m1-3"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div><div class="step hidden" data-i="4"><div class="meta">第 4 题 · 建议 10 分钟</div><div class="qt"><b>开放题：SM 没用满时增大矩阵乘的尺寸，为什么延时会增长？</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>什么是 wave quantization？</li><li>split-K 什么时候有用？</li><li>怎么用实验证明你的解释？</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>GPU 执行模型的理解深度。</p><p><b>好答案：</b>说出 CTA 执行时间变长、带宽、tile 配置切换、波次量化，并设计 ncu 实验。</p></details>
+<div>自评：<select data-key="m1-4"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div><div class="step hidden" data-i="5"><div class="meta">第 5 题 · 建议 4 分钟</div><div class="qt"><b>KV Cache 原理；PagedAttention 为什么效果好；了解 Prefix Cache 吗？</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>block 大小怎么选？</li><li>SGLang 的 RadixAttention 和 vLLM 的前缀缓存有什么不同？</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>引擎核心机制。</p><p><b>好答案：</b>讲到碎片、按需分配、引用计数/写时复制、token 粒度 vs block 粒度。</p></details>
+<div>自评：<select data-key="m1-5"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div><div class="step hidden" data-i="6"><div class="meta">第 6 题 · 建议 10 分钟</div><div class="qt"><b>手撕：岛屿数量（或：环上 10 个点，n 步回到 0 的走法数）。</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>复杂度？</li><li>如果 n 到 1e18 怎么办？（矩阵快速幂）</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>代码规范和边界处理。</p><p><b>好答案：</b>15 分钟内无 bug 写完并给出复杂度和优化。</p></details>
+<div>自评：<select data-key="m1-6"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div></div></section><section id="m2"><h2>模拟 2：腾讯混元式“并行专场”一面（50 分钟）</h2><p>风格：整场围绕 TP/DP/PP/CP 和集合通信，要求现场算通信量。适合准备任何分布式推理岗位。</p><p>风格依据：<a class="tag cA" href="interview.html#src-TX1" title="腾讯混元 AI Infra（推理）一面 · 一手面经，题目可见">腾讯·TX1</a></p>
+<div class="card"><span class="timer" data-min="50">50:00</span> <button class="pri" data-act="start">开始计时</button> <button data-act="next">下一题</button> <button data-act="all">显示全部题目</button> <button data-act="reset">重置</button> <span class="tag score"></span></div>
+<div class="steps"><div class="step" data-i="1"><div class="meta">第 1 题 · 建议 10 分钟</div><div class="qt"><b>线性层、Attention、FFN 在 TP 下分别怎么切？列并行切的是输入维还是输出维？</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>QKV 怎么切？KV 头数小于 TP 怎么办？</li><li>为什么列并行后面接行并行？通信发生在哪？</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>Megatron 式 TP 的完整图景。</p><p><b>好答案：</b>能画出每层 2 次 all-reduce 的位置，并处理 GQA 的 KV 复制。</p></details>
+<div>自评：<select data-key="m2-1"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div><div class="step hidden" data-i="2"><div class="meta">第 2 题 · 建议 10 分钟</div><div class="qt"><b>给定 hidden=8192、batch×seq=4096、BF16，算一层 TP all-reduce 的每卡通信字节数；TP 从 2 到 4 有什么变化？</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>通信量和 batch、seq、hidden 什么关系？</li><li>怎么判断已经进入通信瓶颈？</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>能否当场计算。</p><p><b>好答案：</b>算出 64MB 张量，TP2 每卡 64MB、TP4 每卡 96MB，并指出每卡计算减半。</p></details>
+<div>自评：<select data-key="m2-2"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div><div class="step hidden" data-i="3"><div class="meta">第 3 题 · 建议 8 分钟</div><div class="qt"><b>DP 和 TP 的核心差异？什么时候优先扩 DP？DP 能降低单请求延迟吗？</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>单卡放不下模型靠 DP 行吗？</li><li>推理的 DP 和训练的 DP 实现有什么不同？</li><li>DeepSeek 为什么 attention 用 DP？</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>吞吐与延迟的权衡。</p><p><b>好答案：</b>说清 DP 只提吞吐；提到 DP-attention 避免 MLA KV 重复。</p></details>
+<div>自评：<select data-key="m2-3"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div><div class="step hidden" data-i="4"><div class="meta">第 4 题 · 建议 10 分钟</div><div class="qt"><b>PP 怎么切？micro-batch、气泡怎么产生？怎么减少？为什么会拉高延迟？</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>气泡比例公式？</li><li>Stage 负载不均怎么办？</li><li>你动手实现过 PP 吗？</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>流水线细节。</p><p><b>好答案：</b>给出 (p−1)/(m+p−1)，讲 interleaved 调度和按实测耗时分层。</p></details>
+<div>自评：<select data-key="m2-4"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div><div class="step hidden" data-i="5"><div class="meta">第 5 题 · 建议 7 分钟</div><div class="qt"><b>CP 为什么适合长文本？切分后跨卡 Attention 怎么算？</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>因果掩码下负载怎么均衡？</li><li>和 chunked prefill 的区别？</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>长上下文并行。</p><p><b>好答案：</b>讲 ring attention + online softmax + zigzag 切分。</p></details>
+<div>自评：<select data-key="m2-5"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div><div class="step hidden" data-i="6"><div class="meta">第 6 题 · 建议 5 分钟</div><div class="qt"><b>收尾：TP 越大推理一定越快吗？</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>给一个你会选的 70B 模型部署方案（8×H100）。</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>综合判断。</p><p><b>好答案：</b>能结合 NVLink 域、batch、通信占比给出具体配置。</p></details>
+<div>自评：<select data-key="m2-6"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div></div></section><section id="m3"><h2>模拟 3：阿里 AI Infra 二面——线上故障排查（40 分钟）</h2><p>风格：给一个真实故障，不问八股，看排查方法论。面试官会不断加条件，考察你能否缩小范围、提出可证伪的假设。</p><p>风格依据：<a class="tag cB" href="interview.html#src-AL1" title="阿里 AI Infra 二面 · 一手，仅部分可见或只有话题">阿里巴巴·AL1</a></p>
+<div class="card"><span class="timer" data-min="40">40:00</span> <button class="pri" data-act="start">开始计时</button> <button data-act="next">下一题</button> <button data-act="all">显示全部题目</button> <button data-act="reset">重置</button> <span class="tag score"></span></div>
+<div class="steps"><div class="step" data-i="1"><div class="meta">第 1 题 · 建议 8 分钟</div><div class="qt"><b>场景：线上 TP=8 + CUDA Graph 的推理服务偶发卡住，NCCL 超时报错，重启后恢复。你怎么排查？</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>第一步收集什么信息？</li><li>怎么确认是哪个 rank 先出问题？</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>排查起手式。</p><p><b>好答案：</b>NCCL 日志、各 rank 栈、flight recorder、请求特征、复现概率统计。</p></details>
+<div>自评：<select data-key="m3-1"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div><div class="step hidden" data-i="2"><div class="meta">第 2 题 · 建议 8 分钟</div><div class="qt"><b>你构造了 TP=2 的最小复现，TP=1 不复现、TP=2 偶发、TP=8 更频繁。说明什么？</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>怎么提高复现概率？</li><li>下一步你会改哪个变量？</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>控制变量与假设驱动。</p><p><b>好答案：</b>指向通信/同步路径；关 CUDA Graph、换通信后端做二分。</p></details>
+<div>自评：<select data-key="m3-2"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div><div class="step hidden" data-i="3"><div class="meta">第 3 题 · 建议 8 分钟</div><div class="qt"><b>关掉 CUDA Graph 就好了。CUDA Graph 是根因吗？</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>怎么证明它只是触发条件？</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>区分触发条件和根因。</p><p><b>好答案：</b>graph 去掉 launch 间隙暴露竞争；能设计证明实验。</p></details>
+<div>自评：<select data-key="m3-3"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div><div class="step hidden" data-i="4"><div class="meta">第 4 题 · 建议 10 分钟</div><div class="qt"><b>最终发现只在自定义 all-reduce 的某个 size 区间出错。多卡通信双方如何精确判断缓冲区状态？请给出协议。</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>为什么用递增 epoch 而不是 0/1 flag？</li><li>需要哪种内存栅栏？</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>并发协议设计。</p><p><b>好答案：</b>flag+epoch、双缓冲、system 级 fence、读后 ack。</p></details>
+<div>自评：<select data-key="m3-4"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div><div class="step hidden" data-i="5"><div class="meta">第 5 题 · 建议 6 分钟</div><div class="qt"><b>复盘：你会加哪些监控和测试，避免类似问题再上线？</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>（无）</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>工程闭环。</p><p><b>好答案：</b>size 遍历压测、compute-sanitizer、超时转储、灰度。</p></details>
+<div>自评：<select data-key="m3-5"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div></div></section><section id="m4"><h2>模拟 4：推理引擎深挖快问快答（60 分钟，约 40 题）</h2><p>风格：按 2026-03 某公司 46 题面经的顺序连环追问，节奏快，每题 1–2 分钟，答不上就跳下一题。练的是知识广度和表达压缩。建议开计时器。</p><p>风格依据：<a class="tag cA" href="interview.html#src-X3" title="大模型推理面经（46 题） · 一手面经，题目可见">某互联网二线公司·X3</a><a class="tag cA" href="interview.html#src-X1" title="AI infra 推理方向日常实习面经总结 · 一手面经，题目可见">公司未注明·X1</a><a class="tag cA" href="interview.html#src-X4" title="AI infra 小厂实习面经 · 一手面经，题目可见">AI infra 小厂·X4</a></p>
+<div class="card"><span class="timer" data-min="60">60:00</span> <button class="pri" data-act="start">开始计时</button> <button data-act="next">下一题</button> <button data-act="all">显示全部题目</button> <button data-act="reset">重置</button> <span class="tag score"></span></div>
+<div class="steps"><div class="step" data-i="1"><div class="meta">第 1 题 · 建议 10 分钟</div><div class="qt"><b>KV Cache → 大小怎么算 → MHA vs GQA → GQA 能减多少 → DeepSeek-V3 的注意力 → MLA 缓存什么、好处？</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>MLA 的矩阵吸收？decode 时计算访存比和序列长度有关吗？</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>KV 压缩体系。</p><p><b>好答案：</b>每题一句话结论 + 一个数字。</p></details>
+<div>自评：<select data-key="m4-1"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div><div class="step hidden" data-i="2"><div class="meta">第 2 题 · 建议 10 分钟</div><div class="qt"><b>PagedAttention → page size 选多少 → 取 1 行不行 → 块里只用了 15 个 token 剩下能用吗？</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>vLLM 抢占后请求会怎样？</li><li>讲一下 vLLM 调度流程。</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>引擎机制。</p><p><b>好答案：</b>能讲 V1 调度器的 token budget。</p></details>
+<div>自评：<select data-key="m4-2"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div><div class="step hidden" data-i="3"><div class="meta">第 3 题 · 建议 10 分钟</div><div class="qt"><b>PD 分离 → P/D 各是什么瓶颈 → 分离后的优化 → chunked prefill 是什么 → 单机能用吗 → 多个 chunk 能并行吗？</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>Mooncake 怎么做的？</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>调度与部署。</p><p><b>好答案：</b>说清 chunk 之间的依赖。</p></details>
+<div>自评：<select data-key="m4-3"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div><div class="step hidden" data-i="4"><div class="meta">第 4 题 · 建议 10 分钟</div><div class="qt"><b>MTP 流程 → 接受率多少 → 优化 TTFT 还是 TPOT → 为什么多算反而吞吐更高？</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>投机解码在 vLLM 和 SGLang 的实现差异？</li><li>高并发下收益为什么变小？</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>投机解码。</p><p><b>好答案：</b>能写出拒绝采样公式。</p></details>
+<div>自评：<select data-key="m4-4"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div><div class="step hidden" data-i="5"><div class="meta">第 5 题 · 建议 10 分钟</div><div class="qt"><b>FlashAttention 核心思想 → 分块与 online softmax → 分母是什么 → DBO 是什么、通信来自哪 → AF 分离适用场景？</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>v2 为什么外循环改成 Q？</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>算子与 MoE 系统。</p><p><b>好答案：</b>讲清 micro-batch 重叠。</p></details>
+<div>自评：<select data-key="m4-5"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div><div class="step hidden" data-i="6"><div class="meta">第 6 题 · 建议 10 分钟</div><div class="qt"><b>显存不够怎么办 → 显存组成 → offload 卸载什么、在哪算 → 量化：FP8/FP4/NVFP4 → W4A16 怎么计算？</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>选一个模型，讲推理时从输入到输出的 shape 变化。</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>综合。</p><p><b>好答案：</b>shape 推导不出错。</p></details>
+<div>自评：<select data-key="m4-6"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div></div></section><section id="m5"><h2>模拟 5：Google 风格系统设计——大规模 LLM Serving（45 分钟）</h2><p>风格：开放式设计，面试官只给一句题目，期待你主动澄清需求、估算、画架构、讲权衡。英文面试的话，先用英文把框架过一遍。</p><p>风格依据：<a class="tag cB" href="interview.html#src-GG4" title="Google Senior：Building a Large-Scale LLM Serving System · 一手，仅部分可见或只有话题">Google·GG4</a><a class="tag cB" href="interview.html#src-GG2" title="Google AI team SWE：model serving / LLM 基础 / 系统设计 · 一手，仅部分可见或只有话题">Google·GG2</a><a class="tag cB" href="interview.html#src-GG5" title="Google ML 系统设计题库（Fast/Cheap 模型选择、多 GPU 矩阵乘、GRPO 流水线并行） · 一手，仅部分可见或只有话题">Google·GG5</a></p>
+<div class="card"><span class="timer" data-min="45">45:00</span> <button class="pri" data-act="start">开始计时</button> <button data-act="next">下一题</button> <button data-act="all">显示全部题目</button> <button data-act="reset">重置</button> <span class="tag score"></span></div>
+<div class="steps"><div class="step" data-i="1"><div class="meta">第 1 题 · 建议 5 分钟</div><div class="qt"><b>题目：Design a scalable LLM inference service for a Gemini-class model. 先澄清需求。</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>QPS 多少？输入/输出长度分布？SLO？多少个模型和租户？是否流式？</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>需求澄清。</p><p><b>好答案：</b>主动问出 5 个以上关键约束并写下假设。</p></details>
+<div>自评：<select data-key="m5-1"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div><div class="step hidden" data-i="2"><div class="meta">第 2 题 · 建议 8 分钟</div><div class="qt"><b>容量估算：给定 70B 模型、每天 1 亿请求、平均 1K 输入 300 输出，估算需要多少 GPU。</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>每卡 decode 吞吐怎么来的？</li><li>峰谷比怎么考虑？</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>Back-of-envelope。</p><p><b>好答案：</b>用 kv_calc 的思路给出量级，并留出峰值余量。</p></details>
+<div>自评：<select data-key="m5-2"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div><div class="step hidden" data-i="3"><div class="meta">第 3 题 · 建议 12 分钟</div><div class="qt"><b>画出整体架构：网关、路由、推理集群、KV 缓存、扩缩容、发布。</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>路由用轮询可以吗？为什么要前缀感知路由？</li><li>PD 分离要不要做？什么时候值得？</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>架构完整性。</p><p><b>好答案：</b>讲到 KV 感知路由、PD 分离的取舍、分层 KV 存储。</p></details>
+<div>自评：<select data-key="m5-3"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div><div class="step hidden" data-i="4"><div class="meta">第 4 题 · 建议 10 分钟</div><div class="qt"><b>深挖：一个副本的 P99 TTFT 突然变高，可能原因？怎么做自动扩缩容？</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>扩缩容用什么指标？冷启动多久？怎么缩短？</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>运维与弹性。</p><p><b>好答案：</b>指标用排队长度/KV 使用率；冷启动优化有具体手段。</p></details>
+<div>自评：<select data-key="m5-4"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div><div class="step hidden" data-i="5"><div class="meta">第 5 题 · 建议 10 分钟</div><div class="qt"><b>变体：同一个入口后面有快而贵、慢而便宜两个模型，怎么按请求选择？</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>怎么评估路由策略好坏？</li><li>大模型排队时怎么降级？</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>成本意识。</p><p><b>好答案：</b>级联、难度分类器、bandit、容量感知降级。</p></details>
+<div>自评：<select data-key="m5-5"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div></div></section><section id="m6"><h2>模拟 6：DeepSeek 风格 MoE / MLA 深挖（90 分钟，推测性质）</h2><p><b>注意：公开的 DeepSeek 一手面经极少</b>，只能确认“单轮时间长、强度高、编程题按背景定制”。本场按 DeepSeek 公开技术报告和二手笔试话题编排，属于推测性练习，用来练深度和抗压。</p><p>风格依据：<a class="tag cC" href="interview.html#src-DS1" title="DeepSeek 大模型算法岗笔试帖（含广告，无法确认真实卷面） · 二手汇总/可信度较低">DeepSeek·DS1</a><a class="tag cC" href="interview.html#src-DS2" title="DeepSeek 笔试面试准备（流程二手转述） · 二手汇总/可信度较低">DeepSeek·DS2</a><a class="tag cC" href="interview.html#src-DS3" title="DeepSeek 专项调研：公开真题极少的说明 · 二手汇总/可信度较低">DeepSeek·DS3</a></p>
+<div class="card"><span class="timer" data-min="90">90:00</span> <button class="pri" data-act="start">开始计时</button> <button data-act="next">下一题</button> <button data-act="all">显示全部题目</button> <button data-act="reset">重置</button> <span class="tag score"></span></div>
+<div class="steps"><div class="step" data-i="1"><div class="meta">第 1 题 · 建议 15 分钟</div><div class="qt"><b>手写完整 Multi-Head Attention（含 KV Cache、因果掩码），并改成 GQA。</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>复杂度和显存？</li><li>改成 MLA 要动哪些地方？</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>编码基本功。</p><p><b>好答案：</b>一次写对并能自测。</p></details>
+<div>自评：<select data-key="m6-1"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div><div class="step hidden" data-i="2"><div class="meta">第 2 题 · 建议 15 分钟</div><div class="qt"><b>MoE 的 EP 通信开销怎么算？负载不均衡怎么解决？专家数扩大 10 倍怎么办？</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>节点受限路由的作用？</li><li>EPLB 冗余专家怎么选？</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>MoE 系统。</p><p><b>好答案：</b>给出每 token 每层的字节数公式。</p></details>
+<div>自评：<select data-key="m6-2"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div><div class="step hidden" data-i="3"><div class="meta">第 3 题 · 建议 15 分钟</div><div class="qt"><b>MLA 在 prefill 和 decode 下分别怎么算？矩阵吸收的推导？</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>为什么 RoPE 要单独拆出来？</li><li>decode 的算术强度大约多少？</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>模型结构与系统的结合。</p><p><b>好答案：</b>写出吸收后的等式。</p></details>
+<div>自评：<select data-key="m6-3"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div><div class="step hidden" data-i="4"><div class="meta">第 4 题 · 建议 15 分钟</div><div class="qt"><b>DeepSeek 推理系统怎么部署：PD 分离、EP 规模、双 micro-batch 重叠。</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>prefill 和 decode 的重叠方式为什么不同？</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>对公开系统的理解。</p><p><b>好答案：</b>说清 DP-attention + 大 EP。</p></details>
+<div>自评：<select data-key="m6-4"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div><div class="step hidden" data-i="5"><div class="meta">第 5 题 · 建议 15 分钟</div><div class="qt"><b>稀疏注意力（DSA）：lightning indexer 做什么？对推理框架提出了什么新需求？</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>KV Cache 还能分页吗？top-k 选择的 kernel 怎么写？</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>追前沿的能力。</p><p><b>好答案：</b>能讲 O(L²)→O(Lk) 和 kernel 难点。</p></details>
+<div>自评：<select data-key="m6-5"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div><div class="step hidden" data-i="6"><div class="meta">第 6 题 · 建议 15 分钟</div><div class="qt"><b>定制编程题（按你的简历）：例如实现一个 top-k 路由 + grouped GEMM 的 MoE 前向（PyTorch 即可）。</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>怎么避免 Python for 循环遍历专家？</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>工程实现。</p><p><b>好答案：</b>用排序/分桶 + 批量矩阵乘。</p></details>
+<div>自评：<select data-key="m6-6"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div></div></section><section id="m7"><h2>模拟 7：云平台 / GPU 调度方向（45 分钟，补充）</h2><p><b>本场是补充题</b>：近一年阿里云、火山引擎、Google Cloud 的 GPU 调度方向没有找到完整一手面经。按这些团队的公开技术方向与常见考点编排，适合投 ACK/PAI、机器学习平台、GKE 等岗位前练习。</p><p>风格依据：整理者补充（无公开面经）</p>
+<div class="card"><span class="timer" data-min="45">45:00</span> <button class="pri" data-act="start">开始计时</button> <button data-act="next">下一题</button> <button data-act="all">显示全部题目</button> <button data-act="reset">重置</button> <span class="tag score"></span></div>
+<div class="steps"><div class="step" data-i="1"><div class="meta">第 1 题 · 建议 8 分钟</div><div class="qt"><b>K8s 里 GPU 是怎么被调度和挂载进容器的？</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>device plugin 的几个 gRPC 接口？</li><li>DRA 解决了什么问题？</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>基础链路。</p><p><b>好答案：</b>kubelet → device plugin → container toolkit 全链路。</p></details>
+<div>自评：<select data-key="m7-1"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div><div class="step hidden" data-i="2"><div class="meta">第 2 题 · 建议 8 分钟</div><div class="qt"><b>一批 7B 小模型推理服务利用率只有 20%，怎么提升？</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>MIG、MPS、时间片、HAMi 怎么选？隔离性有什么差别？</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>GPU 共享。</p><p><b>好答案：</b>按隔离需求和模型大小选方案，给出风险。</p></details>
+<div>自评：<select data-key="m7-2"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div><div class="step hidden" data-i="3"><div class="meta">第 3 题 · 建议 10 分钟</div><div class="qt"><b>设计一个千卡集群的训练 + 推理混部调度系统。</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>gang 调度怎么做？</li><li>拓扑感知要考虑什么？</li><li>在线推理高峰时怎么抢占训练？</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>平台设计。</p><p><b>好答案：</b>队列配额、gang、拓扑、潮汐复用、检查点抢占。</p></details>
+<div>自评：<select data-key="m7-3"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div><div class="step hidden" data-i="4"><div class="meta">第 4 题 · 建议 10 分钟</div><div class="qt"><b>LLM 推理服务怎么做自动扩缩容？冷启动 5 分钟怎么优化？</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>为什么不用 CPU/GPU util 做指标？</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>弹性。</p><p><b>好答案：</b>排队/KV 指标、权重分发、镜像预热、快照。</p></details>
+<div>自评：<select data-key="m7-4"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div><div class="step hidden" data-i="5"><div class="meta">第 5 题 · 建议 9 分钟</div><div class="qt"><b>大规模训练中某个节点变慢/掉卡，怎么发现和处理？</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>XID 79 是什么？</li><li>怎么做慢节点检测？</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>可靠性。</p><p><b>好答案：</b>DCGM、XID、step 时间监控、自动隔离 + 检查点恢复。</p></details>
+<div>自评：<select data-key="m7-5"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div></div></section><section id="m8"><h2>模拟 8：蚂蚁 / 百度 / 美团风格 推理底层专场（60 分钟）</h2><p>风格：项目里的量化和 profiling 一路追问到底，然后现场推 FlashAttention、设计显存分配器，最后手撕一个 CUDA kernel（直方图或前缀和）。面试官关心你能不能把“为什么快”讲到硬件层面。</p><p>风格依据：<a class="tag cA" href="interview.html#src-ANT1" title="蚂蚁 AI Infra 暑期实习一面（量化、profiling、图优化、OOM 排查） · 一手面经，题目可见">蚂蚁集团·ANT1</a><a class="tag cA" href="interview.html#src-ANT2" title="蚂蚁 AI Infra 暑期实习二面（算子融合、W8A8 vs W4A16、CUDA 直方图） · 一手面经，题目可见">蚂蚁集团·ANT2</a><a class="tag cA" href="interview.html#src-BDU1" title="百度 AI Infra 实习一面（FlashAttention 推导、显存分配器设计、C++） · 一手面经，题目可见">百度·BDU1</a><a class="tag cA" href="interview.html#src-MT1" title="美团北斗 AI Infra 校招（PD 分离、PagedAttention、CUDA scan/GEMM 手撕） · 一手面经，题目可见">美团·MT1</a></p>
+<div class="card"><span class="timer" data-min="60">60:00</span> <button class="pri" data-act="start">开始计时</button> <button data-act="next">下一题</button> <button data-act="all">显示全部题目</button> <button data-act="reset">重置</button> <span class="tag score"></span></div>
+<div class="steps"><div class="step" data-i="1"><div class="meta">第 1 题 · 建议 8 分钟</div><div class="qt"><b>讲一个你做过的推理加速：你怎么判断瓶颈在哪个算子、值不值得优化？</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>这个算子在端到端里占多少？</li><li>离 roofline 上限还有多远？用什么指标看？</li><li>nsys 和 ncu 分别看到了什么？</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>有没有先看占比再看上限的习惯。</p><p><b>好答案：</b>给出占比、带宽/算力利用率实测值，说明为什么选这个点下手。</p></details>
+<div>自评：<select data-key="m8-1"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div><div class="step hidden" data-i="2"><div class="meta">第 2 题 · 建议 8 分钟</div><div class="qt"><b>AWQ 多了量化和反量化，为什么还能加速？什么时候 W8A8 更好？</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>batch 从 1 涨到 256，收益曲线怎么变？</li><li>为什么激活不压到 4bit？</li><li>均匀和非均匀量化各自的 kernel 难点？</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>把加速原因落到 memory bound / compute bound。</p><p><b>好答案：</b>能画出 batch 与收益的关系并解释拐点。</p></details>
+<div>自评：<select data-key="m8-2"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div><div class="step hidden" data-i="3"><div class="meta">第 3 题 · 建议 10 分钟</div><div class="qt"><b>白板推导 FlashAttention 的 online softmax，并说明 HBM 访问量降在哪里。</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>m、l 的更新公式？</li><li>v2 为什么把 Q 放外层循环？</li><li>decode 阶段为什么还要 FlashDecoding？</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>公式是否正确、能否解释 IO 复杂度。</p><p><b>好答案：</b>写对缩放修正，说清 split-KV 解决 decode 并行度不足。</p></details>
+<div>自评：<select data-key="m8-3"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div><div class="step hidden" data-i="4"><div class="meta">第 4 题 · 建议 10 分钟</div><div class="qt"><b>现场设计一个 GPU 显存分配器，要求灵活且高效。</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>怎么处理碎片？</li><li>多个 CUDA stream 共用时有什么坑？</li><li>推理引擎为什么一开始就预分配 KV 池？</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>数据结构选择与并发/流语义。</p><p><b>好答案：</b>best-fit + 切分合并 + 按流记录 + 失败重试，并提到虚拟内存映射。</p></details>
+<div>自评：<select data-key="m8-4"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div><div class="step hidden" data-i="5"><div class="meta">第 5 题 · 建议 12 分钟</div><div class="qt"><b>手撕 CUDA：0–9 十个桶的直方图统计，先写朴素版再逐步优化。</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>朴素版慢在哪？</li><li>共享内存版的最后一步怎么写回？</li><li>每线程处理多个元素后还能怎么减少原子？</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>能否逐级优化并说明每一级收益来源。</p><p><b>好答案：</b>共享内存私有化 → 寄存器累计 → 向量化读入，能估算原子次数变化。</p></details>
+<div>自评：<select data-key="m8-5"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div><div class="step hidden" data-i="6"><div class="meta">第 6 题 · 建议 8 分钟</div><div class="qt"><b>线上多轮对话服务偶发 OOM 和 illegal memory access，你怎么排查？</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>怎么复现？</li><li>KV 池预留比例怎么定？</li><li>CUDA Graph 会占额外显存吗？</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>有无系统化排查顺序。</p><p><b>好答案：</b>区分错误类型 → 回放复现 → sanitizer → 显存曲线 → 参数修复。</p></details>
+<div>自评：<select data-key="m8-6"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div><div class="step hidden" data-i="7"><div class="meta">第 7 题 · 建议 4 分钟</div><div class="qt"><b>反问环节：准备 1–2 个关于团队推理栈和线上规模的问题。</b></div>
+<details><summary>面试官可能的追问</summary><ul class="tight"><li>（无）</li></ul></details>
+<details><summary>考察点与好答案的样子</summary><p><b>考察：</b>对岗位的了解。</p><p><b>好答案：</b>问到自研引擎、主要卡型、PD 分离进度等具体问题。</p></details>
+<div>自评：<select data-key="m8-7"><option value="">未评</option><option>1 答不上</option><option>2 答了一半</option><option>3 基本答对</option><option>4 答好并扛住追问</option><option>5 超出预期</option></select></div></div></div></section>
+<h2 id="labs">实战实验（10 个）</h2>
+<p class="lead">实验代码在仓库 <code>labs/</code> 目录。<b>说明：</b>kv_calc.py、paged_radix_cache.py、spec_decode_toy.py 已实际运行通过；mha_kvcache.py、triton_kernels.py、allreduce_bench.py 需要 PyTorch / Triton / GPU，整理时的环境没有这些条件，只做过语法检查，请在自己的 GPU 机器上先运行自测；K8s 的 YAML 需要按你的集群改镜像和地址。</p>
+<div class="card" id="L1"><h3>L1：跑通 SGLang / vLLM 并画出性能曲线 <span class="tag">约 6 小时</span></h3><p><b>目标：</b>亲手得到“并发—TTFT/TPOT/吞吐”曲线，面试时所有数字都来自自己的实验。</p>
+<ol><li>租一张 24GB 以上的 GPU（A10/L4/4090/A100 均可），按官方文档安装 SGLang 和 vLLM（建议固定版本号并记录）。</li><li>用同一个 7B/8B 模型分别启动两个服务（OpenAI 兼容接口）。</li><li>用各自自带的 serving benchmark（如 <code>python -m sglang.bench_serving</code>、<code>vllm bench serve</code>，以当前文档为准）按 1、4、16、64、256 并发压测，固定输入/输出长度分布。</li><li>画曲线：TTFT P50/P99、TPOT P50/P99、输出吞吐；找到吞吐饱和点和 SLO 拐点。</li><li>改三个开关各测一次：关闭前缀缓存、关闭 chunked prefill、把 KV 改成 FP8，记录变化并解释原因。</li></ol><p><b>完成标准：</b>能回答：你的服务在 P99 TPOT<50ms 约束下最大并发是多少？瓶颈在哪？</p></div><div class="card" id="L2"><h3>L2：KV Cache / 显存 / 带宽上限计算器 <span class="tag">约 1 小时</span></h3><p><b>目标：</b>把面试里最常见的“当场算一下”变成肌肉记忆。</p>
+<ol><li>运行脚本，核对 Llama-3-8B 每 token 128KB 的结论。</li><li>自己加 Qwen3-32B、Qwen3-235B-A22B、DeepSeek-V3 的配置（从 config.json 查层数和头数）。</li><li>把 L1 实测的 TPOT 和脚本算出的带宽下界比较，差距在哪？</li></ol><p><b>完成标准：</b>不看脚本，3 分钟内算出任意模型在给定上下文和 batch 下的 KV 总量。</p><details><summary>查看 labs/kv_calc.py</summary><pre><code>&quot;&quot;&quot;Lab 2：KV Cache / 显存 / decode 理论上限计算器（面试时要能心算，这里用来对答案）。
+用法：python kv_calc.py
+&quot;&quot;&quot;
+from dataclasses import dataclass
+
+
+@dataclass
+class Model:
+    name: str
+    params_b: float          # 参数量（十亿），MoE 填总参数
+    active_b: float          # 每 token 激活参数（十亿），稠密模型同 params_b
+    layers: int
+    kv_heads: int
+    head_dim: int
+    mla_dim: int = 0         # MLA：每层缓存的 latent + rope 维度（如 DeepSeek-V3 为 512+64）
+
+
+def kv_bytes_per_token(m: Model, kv_bytes: float) -&gt; float:
+    if m.mla_dim:
+        return m.layers * m.mla_dim * kv_bytes
+    return 2 * m.layers * m.kv_heads * m.head_dim * kv_bytes
+
+
+def report(m: Model, ctx: int, batch: int, w_bytes: float, kv_bytes: float,
+           hbm_gb: float, bw_tbs: float, n_gpu: int = 1):
+    w_gb = m.params_b * w_bytes
+    kv_tok = kv_bytes_per_token(m, kv_bytes)
+    kv_gb = kv_tok * ctx * batch / 1e9
+    total = w_gb + kv_gb
+    # decode 每步需读：激活参数的权重（batch 共享）+ 每个请求的 KV
+    bytes_per_step = m.active_b * 1e9 * w_bytes + kv_tok * ctx * batch
+    step_s = bytes_per_step / (bw_tbs * 1e12 * n_gpu)
+    print(f&quot;== {m.name} | ctx={ctx} batch={batch} W={w_bytes}B KV={kv_bytes}B GPUs={n_gpu}&quot;)
+    print(f&quot;  KV/token      : {kv_tok/1024:.1f} KB&quot;)
+    print(f&quot;  权重          : {w_gb:.1f} GB&quot;)
+    print(f&quot;  KV 总量       : {kv_gb:.1f} GB&quot;)
+    print(f&quot;  合计 / 可用   : {total:.1f} GB / {hbm_gb*n_gpu:.0f} GB -&gt; {&#x27;OK&#x27; if total &lt; 0.9*hbm_gb*n_gpu else &#x27;放不下&#x27;}&quot;)
+    print(f&quot;  带宽下界 TPOT : {step_s*1e3:.1f} ms/step, 吞吐上限 ≈ {batch/step_s:.0f} tok/s&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    llama8b = Model(&quot;Llama-3-8B&quot;, 8.0, 8.0, 32, 8, 128)
+    llama70b = Model(&quot;Llama-3-70B&quot;, 70.6, 70.6, 80, 8, 128)
+    dsv3 = Model(&quot;DeepSeek-V3 (MLA)&quot;, 671, 37, 61, 0, 0, mla_dim=576)
+    report(llama8b, 4096, 32, 2, 2, hbm_gb=80, bw_tbs=3.35)
+    report(llama70b, 8192, 16, 1, 1, hbm_gb=80, bw_tbs=3.35, n_gpu=4)   # FP8 权重 + FP8 KV，TP4
+    report(dsv3, 32768, 64, 1, 2, hbm_gb=141, bw_tbs=4.8, n_gpu=8)     # H200 x8, FP8 权重
+</code></pre></details></div><div class="card" id="L3"><h3>L3：Triton 手撕：online softmax、LayerNorm、大数组求和 <span class="tag">约 6 小时</span></h3><p><b>目标：</b>覆盖“Triton/CUDA 写 LayerNorm、reduction sum、online softmax”这道真题。</p>
+<ol><li>先不看答案自己写，写完对照。</li><li>用 <code>triton.testing.do_bench</code> 和 torch 实现比较带宽（GB/s），算出占峰值带宽的比例。</li><li>把 softmax 改成单 pass（把整行放进一个 block 的情况）并比较。</li><li>进阶：用 CUDA C++ 再写一遍 softmax，用 warp shuffle 规约。</li></ol><p><b>完成标准：</b>能解释 online softmax 的修正因子和数值稳定性，以及 atomic_add 求和为什么不确定。</p><details><summary>查看 labs/triton_kernels.py</summary><pre><code>&quot;&quot;&quot;Lab 3：Triton 手撕题——online softmax、LayerNorm、大数组 reduction sum。
+对应真题：AI infra 推理实习“Triton/CUDA 写 LayerNorm、大矩阵 reduction sum、online softmax”。
+用法：python triton_kernels.py   （需要 NVIDIA GPU + triton）
+练习建议：先自己写，再对照；之后用 triton.testing.do_bench 和 torch 实现比带宽（GB/s）。
+&quot;&quot;&quot;
+import torch
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def online_softmax_kernel(X, Y, stride_x, stride_y, n_cols, BLOCK: tl.constexpr):
+    row = tl.program_id(0)
+    x_row = X + row * stride_x
+    y_row = Y + row * stride_y
+    # 每个 lane 维护自己的 (m, l)，最后再跨 lane 合并：一次遍历得到最大值和分母
+    m_i = tl.full([BLOCK], float(&quot;-inf&quot;), tl.float32)
+    l_i = tl.zeros([BLOCK], tl.float32)
+    for start in range(0, n_cols, BLOCK):
+        offs = start + tl.arange(0, BLOCK)
+        x = tl.load(x_row + offs, mask=offs &lt; n_cols, other=float(&quot;-inf&quot;)).to(tl.float32)
+        m_new = tl.maximum(m_i, x)
+        m_safe = tl.where(m_new == float(&quot;-inf&quot;), 0.0, m_new)   # 避免 (-inf) - (-inf) = nan
+        l_i = l_i * tl.exp(m_i - m_safe) + tl.exp(x - m_safe)
+        m_i = m_new
+    m = tl.max(m_i, axis=0)
+    l = tl.sum(l_i * tl.exp(m_i - m), axis=0)
+    for start in range(0, n_cols, BLOCK):                        # 第二遍写出结果
+        offs = start + tl.arange(0, BLOCK)
+        mask = offs &lt; n_cols
+        x = tl.load(x_row + offs, mask=mask, other=float(&quot;-inf&quot;)).to(tl.float32)
+        tl.store(y_row + offs, (tl.exp(x - m) / l).to(Y.dtype.element_ty), mask=mask)
+
+
+def softmax(x, BLOCK=1024):
+    y = torch.empty_like(x)
+    online_softmax_kernel[(x.shape[0],)](x, y, x.stride(0), y.stride(0), x.shape[1], BLOCK=BLOCK)
+    return y
+
+
+@triton.jit
+def layernorm_kernel(X, Y, W, B, stride, N, eps, BLOCK: tl.constexpr):
+    row = tl.program_id(0)
+    X += row * stride
+    Y += row * stride
+    acc = tl.zeros([BLOCK], tl.float32)
+    for off in range(0, N, BLOCK):
+        cols = off + tl.arange(0, BLOCK)
+        acc += tl.load(X + cols, mask=cols &lt; N, other=0.0).to(tl.float32)
+    mean = tl.sum(acc, axis=0) / N
+    acc = tl.zeros([BLOCK], tl.float32)
+    for off in range(0, N, BLOCK):
+        cols = off + tl.arange(0, BLOCK)
+        x = tl.load(X + cols, mask=cols &lt; N, other=0.0).to(tl.float32)
+        x = tl.where(cols &lt; N, x - mean, 0.0)
+        acc += x * x
+    rstd = 1.0 / tl.sqrt(tl.sum(acc, axis=0) / N + eps)
+    for off in range(0, N, BLOCK):
+        cols = off + tl.arange(0, BLOCK)
+        mask = cols &lt; N
+        x = tl.load(X + cols, mask=mask, other=0.0).to(tl.float32)
+        w = tl.load(W + cols, mask=mask, other=0.0).to(tl.float32)
+        b = tl.load(B + cols, mask=mask, other=0.0).to(tl.float32)
+        tl.store(Y + cols, ((x - mean) * rstd * w + b).to(Y.dtype.element_ty), mask=mask)
+
+
+def layernorm(x, w, b, eps=1e-5, BLOCK=1024):
+    y = torch.empty_like(x)
+    layernorm_kernel[(x.shape[0],)](x, y, w, b, x.stride(0), x.shape[1], eps, BLOCK=BLOCK)
+    return y
+
+
+@triton.jit
+def sum_kernel(X, OUT, N, BLOCK: tl.constexpr):
+    pid = tl.program_id(0)
+    offs = pid * BLOCK + tl.arange(0, BLOCK)
+    x = tl.load(X + offs, mask=offs &lt; N, other=0.0).to(tl.float32)
+    tl.atomic_add(OUT, tl.sum(x, axis=0))      # 注意：原子加顺序不定 -&gt; 结果非确定（面试常追问）
+
+
+def big_sum(x, BLOCK=4096):
+    out = torch.zeros(1, device=x.device, dtype=torch.float32)
+    n = x.numel()
+    sum_kernel[(triton.cdiv(n, BLOCK),)](x.reshape(-1), out, n, BLOCK=BLOCK)
+    return out
+
+
+if __name__ == &quot;__main__&quot;:
+    torch.manual_seed(0)
+    x = torch.randn(4096, 5000, device=&quot;cuda&quot;, dtype=torch.float16)
+    print(&quot;softmax 误差  :&quot;, (softmax(x) - torch.softmax(x.float(), -1).half()).abs().max().item())
+    w, b = torch.randn(5000, device=&quot;cuda&quot;), torch.randn(5000, device=&quot;cuda&quot;)
+    ref = torch.nn.functional.layer_norm(x.float(), (5000,), w, b)
+    print(&quot;layernorm 误差:&quot;, (layernorm(x, w, b).float() - ref).abs().max().item())
+    print(&quot;sum 相对误差  :&quot;, ((big_sum(x) - x.float().sum()) / x.float().sum()).abs().item())
+    ms = triton.testing.do_bench(lambda: softmax(x))
+    print(f&quot;softmax 有效带宽 ≈ {2 * x.numel() * x.element_size() / ms / 1e6:.0f} GB/s&quot;)
+</code></pre></details></div><div class="card" id="L4"><h3>L4：手写 MHA（含 GQA 和 KV Cache） <span class="tag">约 3 小时</span></h3><p><b>目标：</b>覆盖 Google“实现 MHA 类”、DeepSeek 笔试“手写 MHA”、月之暗面“估算 MHA 计算量”。</p>
+<ol><li>自己实现，跑自测：增量 decode 必须与整段 forward 一致。</li><li>加 RoPE；再把注意力改成调用 SDPA。</li><li>进阶：实现 MLA 的 decode 路径（矩阵吸收版）。</li></ol><p><b>完成标准：</b>白板 15 分钟写对，并说出 FLOPs 公式。</p><details><summary>查看 labs/mha_kvcache.py</summary><pre><code>&quot;&quot;&quot;Lab 4：手写支持 GQA 和 KV Cache 的 Multi-Head Attention（PyTorch）。
+对应真题：Google MLE“实现 MHA 类”、DeepSeek 笔试“手写完整 MHA”、月之暗面“估算 MHA 计算量”。
+自测：增量 decode（逐 token + KV Cache）的结果必须与一次性 forward 一致，并与 SDPA 对齐。
+用法：python mha_kvcache.py   （需要 torch，CPU 即可）
+&quot;&quot;&quot;
+import math
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+
+class Attention(nn.Module):
+    def __init__(self, hidden: int, n_heads: int, n_kv_heads: int | None = None):
+        super().__init__()
+        self.nh = n_heads
+        self.nkv = n_kv_heads or n_heads
+        assert n_heads % self.nkv == 0
+        self.d = hidden // n_heads
+        self.q_proj = nn.Linear(hidden, self.nh * self.d, bias=False)
+        self.kv_proj = nn.Linear(hidden, 2 * self.nkv * self.d, bias=False)
+        self.o_proj = nn.Linear(self.nh * self.d, hidden, bias=False)
+
+    def forward(self, x, cache=None):
+        &quot;&quot;&quot;x: [b, s, hidden]；cache: (k, v) 形状 [b, nkv, T_past, d] 或 None。返回 (out, new_cache)。&quot;&quot;&quot;
+        b, s, _ = x.shape
+        q = self.q_proj(x).view(b, s, self.nh, self.d).transpose(1, 2)            # [b, nh, s, d]
+        k, v = self.kv_proj(x).view(b, s, 2, self.nkv, self.d).unbind(dim=2)
+        k, v = k.transpose(1, 2), v.transpose(1, 2)                                  # [b, nkv, s, d]
+        if cache is not None:
+            k = torch.cat([cache[0], k], dim=2)
+            v = torch.cat([cache[1], v], dim=2)
+        new_cache = (k, v)
+        T = k.shape[2]
+        rep = self.nh // self.nkv
+        k = k.repeat_interleave(rep, dim=1)                                          # GQA：广播 KV 头
+        v = v.repeat_interleave(rep, dim=1)
+        scores = (q @ k.transpose(-1, -2)) / math.sqrt(self.d)                       # [b, nh, s, T]
+        # 第 i 个新 token 的绝对位置是 T - s + i，只能看到 &lt;= 该位置的 key
+        mask = torch.ones(s, T, dtype=torch.bool, device=x.device).triu(diagonal=T - s + 1)
+        scores = scores.masked_fill(mask, float(&quot;-inf&quot;))
+        attn = torch.softmax(scores.float(), dim=-1).to(q.dtype)
+        out = (attn @ v).transpose(1, 2).reshape(b, s, self.nh * self.d)
+        return self.o_proj(out), new_cache
+
+
+def mha_flops(b, s, h):
+    &quot;&quot;&quot;一层注意力的 FLOPs（乘加记 2）：QKV+O 投影 8bsh^2，QK^T 与 PV 共 4bs^2h。&quot;&quot;&quot;
+    return 8 * b * s * h * h + 4 * b * s * s * h
+
+
+if __name__ == &quot;__main__&quot;:
+    torch.manual_seed(0)
+    b, s, h, nh, nkv = 2, 10, 64, 8, 2
+    attn = Attention(h, nh, nkv).eval()
+    x = torch.randn(b, s, h)
+    with torch.no_grad():
+        full, _ = attn(x)
+        cache, outs = None, []
+        prefill, cache = attn(x[:, :4], cache)                 # 先 prefill 4 个 token
+        outs.append(prefill)
+        for t in range(4, s):                                   # 再逐个 decode
+            o, cache = attn(x[:, t:t + 1], cache)
+            outs.append(o)
+        inc = torch.cat(outs, dim=1)
+        print(&quot;增量 decode 与整段 forward 最大误差:&quot;, (full - inc).abs().max().item())
+        # 与 PyTorch SDPA 对齐（把 KV 头展开后用 is_causal）
+        q = attn.q_proj(x).view(b, s, nh, -1).transpose(1, 2)
+        k, v = attn.kv_proj(x).view(b, s, 2, nkv, -1).unbind(2)
+        k = k.transpose(1, 2).repeat_interleave(nh // nkv, 1)
+        v = v.transpose(1, 2).repeat_interleave(nh // nkv, 1)
+        ref = F.scaled_dot_product_attention(q, k, v, is_causal=True)
+        ref = attn.o_proj(ref.transpose(1, 2).reshape(b, s, h))
+        print(&quot;与 SDPA 最大误差:&quot;, (full - ref).abs().max().item())
+    print(&quot;FLOPs(b=1, s=4096, h=4096) = %.2f TFLOPs&quot; % (mha_flops(1, 4096, 4096) / 1e12))
+</code></pre></details></div><div class="card" id="L5"><h3>L5：迷你分页 KV 分配器 + Radix 前缀缓存 <span class="tag">约 4 小时</span></h3><p><b>目标：</b>理解 vLLM 的块分配/抢占和 SGLang 的 RadixAttention。</p>
+<ol><li>读懂并运行脚本，观察抢占次数。</li><li>改 block_size 为 1、16、64，统计内部碎片。</li><li>给 RadixCache 加上引用计数锁定（请求进行中不可淘汰）的测试。</li><li>对照 vLLM V1 的 KV cache manager 和 SGLang 的 radix cache 源码，列出脚本省略了什么。</li></ol><p><b>完成标准：</b>能画出 block table 和 radix tree，并回答“page size 取 1 行不行”。</p><details><summary>查看 labs/paged_radix_cache.py</summary><pre><code>&quot;&quot;&quot;Lab 5：迷你版分页 KV 分配器 + Radix 前缀缓存（纯 Python，可在 CPU 跑）。
+目的：亲手实现 vLLM 的 block 分配/引用计数/抢占，以及 SGLang RadixAttention 的最长前缀匹配和 LRU 淘汰，
+面试被问“page size 取 1 行不行”“块只用了 15 个 token 剩下能不能用”时有体感。
+用法：python paged_radix_cache.py
+&quot;&quot;&quot;
+from __future__ import annotations
+import itertools
+import time
+
+
+# ---------------- 分页块分配器（vLLM 风格） ----------------
+class BlockAllocator:
+    def __init__(self, num_blocks: int, block_size: int):
+        self.block_size = block_size
+        self.free = list(range(num_blocks))
+        self.ref = [0] * num_blocks
+
+    def alloc(self) -&gt; int:
+        if not self.free:
+            raise MemoryError(&quot;no free KV block&quot;)
+        b = self.free.pop()
+        self.ref[b] = 1
+        return b
+
+    def incref(self, b: int):
+        self.ref[b] += 1
+
+    def decref(self, b: int):
+        self.ref[b] -= 1
+        assert self.ref[b] &gt;= 0
+        if self.ref[b] == 0:
+            self.free.append(b)
+
+    @property
+    def num_free(self):
+        return len(self.free)
+
+
+class Sequence:
+    def __init__(self, sid: int, tokens: list[int]):
+        self.sid = sid
+        self.tokens = list(tokens)
+        self.block_table: list[int] = []
+
+    def blocks_needed(self, block_size: int, extra: int = 0) -&gt; int:
+        n = len(self.tokens) + extra
+        return (n + block_size - 1) // block_size - len(self.block_table)
+
+
+class Scheduler:
+    &quot;&quot;&quot;极简 continuous batching：每步给所有 running 序列 decode 1 个 token，块不够时抢占（recompute）最晚进入的序列。&quot;&quot;&quot;
+
+    def __init__(self, alloc: BlockAllocator):
+        self.alloc = alloc
+        self.waiting: list[Sequence] = []
+        self.running: list[Sequence] = []
+        self.preemptions = 0
+
+    def add(self, seq: Sequence):
+        self.waiting.append(seq)
+
+    def _free(self, seq: Sequence):
+        for b in seq.block_table:
+            self.alloc.decref(b)
+        seq.block_table.clear()
+
+    def step(self):
+        # 1) 为 running 序列的下一个 token 预留块，不够就抢占队尾
+        for seq in list(self.running):
+            while seq.blocks_needed(self.alloc.block_size, extra=1) &gt; self.alloc.num_free:
+                victim = self.running.pop()          # 最后加入的优先被抢占
+                self._free(victim)
+                self.waiting.insert(0, victim)        # recompute：回到 waiting 队首
+                self.preemptions += 1
+                if victim is seq:
+                    break
+            if seq not in self.running:
+                continue
+            for _ in range(seq.blocks_needed(self.alloc.block_size, extra=1)):
+                seq.block_table.append(self.alloc.alloc())
+            seq.tokens.append(0)                      # 假装 decode 出一个 token
+        # 2) 接纳新请求（prefill）
+        while self.waiting:
+            seq = self.waiting[0]
+            need = seq.blocks_needed(self.alloc.block_size)
+            if need &gt; self.alloc.num_free:
+                break
+            self.waiting.pop(0)
+            for _ in range(need):
+                seq.block_table.append(self.alloc.alloc())
+            self.running.append(seq)
+
+
+# ---------------- Radix 前缀缓存（SGLang 风格，token 粒度） ----------------
+class RadixNode:
+    _ids = itertools.count()
+
+    def __init__(self, key: tuple[int, ...] = (), parent: RadixNode | None = None):
+        self.id = next(self._ids)
+        self.key = key                      # 这条边上的 token 序列
+        self.children: dict[int, RadixNode] = {}
+        self.parent = parent
+        self.lock = 0                       # 正在被请求使用的引用计数
+        self.last_access = time.monotonic()
+
+
+class RadixCache:
+    def __init__(self, capacity_tokens: int):
+        self.root = RadixNode()
+        self.capacity = capacity_tokens
+        self.size = 0
+
+    def match_prefix(self, tokens: list[int]) -&gt; tuple[int, list[RadixNode]]:
+        node, i, path = self.root, 0, []
+        while i &lt; len(tokens) and tokens[i] in node.children:
+            child = node.children[tokens[i]]
+            k = child.key
+            j = 0
+            while j &lt; len(k) and i + j &lt; len(tokens) and k[j] == tokens[i + j]:
+                j += 1
+            if j &lt; len(k):                  # 部分匹配：分裂边
+                child = self._split(child, j)
+            child.last_access = time.monotonic()
+            path.append(child)
+            i += j
+            node = child
+            if j &lt; len(k):
+                break
+        return i, path
+
+    def _split(self, node: RadixNode, j: int) -&gt; RadixNode:
+        parent = node.parent
+        mid = RadixNode(node.key[:j], parent)
+        mid.lock = node.lock
+        parent.children[node.key[0]] = mid
+        node.key = node.key[j:]
+        node.parent = mid
+        mid.children[node.key[0]] = node
+        return mid
+
+    def insert(self, tokens: list[int]):
+        matched, path = self.match_prefix(tokens)
+        parent = path[-1] if path else self.root
+        rest = tuple(tokens[matched:])
+        if rest:
+            self._evict(len(rest))
+            node = RadixNode(rest, parent)
+            parent.children[rest[0]] = node
+            self.size += len(rest)
+
+    def _leaves(self):
+        stack = [self.root]
+        while stack:
+            n = stack.pop()
+            if not n.children and n is not self.root:
+                yield n
+            stack.extend(n.children.values())
+
+    def _evict(self, need: int):
+        while self.size + need &gt; self.capacity:
+            cands = [n for n in self._leaves() if n.lock == 0]
+            if not cands:
+                raise MemoryError(&quot;all cached prefixes are in use&quot;)
+            victim = min(cands, key=lambda n: n.last_access)   # LRU 叶子
+            del victim.parent.children[victim.key[0]]
+            self.size -= len(victim.key)
+
+
+def demo():
+    print(&quot;== 分页分配器 + 抢占 ==&quot;)
+    sched = Scheduler(BlockAllocator(num_blocks=12, block_size=16))
+    for sid in range(4):
+        sched.add(Sequence(sid, list(range(40))))   # 每个 prompt 40 token -&gt; 3 块
+    for _ in range(30):
+        sched.step()
+    print(&quot;running:&quot;, [s.sid for s in sched.running], &quot;waiting:&quot;, [s.sid for s in sched.waiting],
+          &quot;preemptions:&quot;, sched.preemptions, &quot;free blocks:&quot;, sched.alloc.num_free)
+
+    print(&quot;== Radix 前缀缓存 ==&quot;)
+    cache = RadixCache(capacity_tokens=64)
+    system = list(range(100, 130))                  # 30 token 的 system prompt
+    cache.insert(system + [1, 2, 3])
+    hit, _ = cache.match_prefix(system + [1, 2, 9, 9])
+    print(&quot;第二个请求命中 token 数:&quot;, hit)          # 期望 32
+    cache.insert(system + [1, 2, 9, 9])
+    cache.insert(list(range(500, 540)))            # 40 个新 token，会触发 LRU 淘汰
+    print(&quot;缓存 token 数:&quot;, cache.size, &quot;(容量 64)&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    demo()
+</code></pre></details></div><div class="card" id="L6"><h3>L6：投机解码的拒绝采样 <span class="tag">约 2 小时</span></h3><p><b>目标：</b>证明投机解码不改变输出分布，理解接受率与加速比的关系。</p>
+<ol><li>运行脚本，看经验分布与目标分布一致。</li><li>调大草稿与目标的差异（噪声 scale），观察平均接受长度下降。</li><li>推导：接受率 α、草稿长度 k 时，每次目标前向的期望产出 (1−α^(k+1))/(1−α)。</li></ol><p><b>完成标准：</b>能写出拒绝采样公式和残差分布。</p><details><summary>查看 labs/spec_decode_toy.py</summary><pre><code>&quot;&quot;&quot;Lab 6：投机解码的拒绝采样（numpy 版），并用统计验证“输出分布与目标模型一致”。
+面试追问“为什么投机解码不改变分布”时，能写出这段就够了。
+用法：python spec_decode_toy.py
+&quot;&quot;&quot;
+import numpy as np
+
+rng = np.random.default_rng(0)
+V = 8  # 玩具词表
+
+
+def softmax(x):
+    e = np.exp(x - x.max())
+    return e / e.sum()
+
+
+# 用固定的“上下文 -&gt; 分布”函数模拟目标模型 p 和草稿模型 q（q 故意与 p 不同）
+W_p = rng.normal(size=(V, V))
+W_q = W_p + rng.normal(scale=0.8, size=(V, V))
+
+
+def p_dist(prev):
+    return softmax(W_p[prev])
+
+
+def q_dist(prev):
+    return softmax(W_q[prev])
+
+
+def speculative_step(prev, k=4):
+    &quot;&quot;&quot;草稿猜 k 个 token，目标模型一次“并行”验证，返回本步接受的 token 列表。&quot;&quot;&quot;
+    drafts, qs, ctx = [], [], prev
+    for _ in range(k):
+        q = q_dist(ctx)
+        t = rng.choice(V, p=q)
+        drafts.append(t); qs.append(q); ctx = t
+    out, ctx = [], prev
+    for t, q in zip(drafts, qs):
+        p = p_dist(ctx)                       # 真实系统里这 k+1 个 p 来自一次前向
+        if rng.random() &lt; min(1.0, p[t] / q[t]):
+            out.append(t); ctx = t            # 接受
+        else:
+            resid = np.maximum(p - q, 0)      # 被拒：从残差分布 norm(max(p-q,0)) 重采
+            out.append(rng.choice(V, p=resid / resid.sum()))
+            return out
+    out.append(rng.choice(V, p=p_dist(ctx)))  # 全部接受：白送一个 bonus token
+    return out
+
+
+def check_first_token_distribution(prev=3, trials=200_000):
+    counts = np.zeros(V)
+    for _ in range(trials):
+        counts[speculative_step(prev)[0]] += 1
+    emp = counts / trials
+    print(&quot;目标分布 p :&quot;, np.round(p_dist(prev), 3))
+    print(&quot;投机采样经验:&quot;, np.round(emp, 3))
+    print(&quot;最大偏差   :&quot;, np.abs(emp - p_dist(prev)).max())
+
+
+def acceptance_stats(steps=20_000, k=4):
+    lens = [len(speculative_step(rng.integers(V), k)) for _ in range(steps)]
+    print(f&quot;k={k} 时平均每次目标前向产出 {np.mean(lens):.2f} 个 token&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    check_first_token_distribution()
+    acceptance_stats()
+</code></pre></details></div><div class="card" id="L7"><h3>L7：用 Nsight Systems / Compute 做一次完整 profile <span class="tag">约 4 小时</span></h3><p><b>目标：</b>回答“profile 用什么工具、怎么定位瓶颈”时有真实截图和结论。</p>
+<ol><li>对 L1 的服务做 nsys 采样（只采几十个 step），找到 decode step 的时间线，标出 attention、GEMM、通信、采样、CPU 空隙。</li><li>挑最耗时的 kernel 用 ncu 看 Speed of Light 和 memory chart，判断 compute 还是 memory bound。</li><li>对比开/关 CUDA Graph 的时间线差异。</li></ol><p><b>完成标准：</b>写一页总结：瓶颈是什么、证据是什么、可以怎么优化。</p></div><div class="card" id="L8"><h3>L8：All-reduce 带宽测试与通信量计算 <span class="tag">约 2 小时</span></h3><p><b>目标：</b>覆盖腾讯混元“算通信字节数”、字节“all-reduce 开销”的题。</p>
+<ol><li>在 2 卡、4 卡、8 卡上运行，记录 busbw。</li><li>对比 NVLink 机器和 PCIe 机器。</li><li>用测得的带宽估算 70B 模型 TP=8 每个 decode step 的通信时间，与 L7 的时间线对照。</li></ol><p><b>完成标准：</b>能解释 algbw 与 busbw 的区别和 2(n−1)/n 的来源。</p><details><summary>查看 labs/allreduce_bench.py</summary><pre><code>&quot;&quot;&quot;Lab 8：测 all-reduce 带宽，验证 ring 通信量公式 busbw = algbw * 2(n-1)/n。
+对应真题：腾讯混元“给定张量形状算通信字节数、TP=2 与 TP=4 的差别”，字节“all-reduce 开销怎么算”。
+用法：torchrun --nproc_per_node=2 allreduce_bench.py   （再试 4、8；对比 NVLink 与 PCIe 机器）
+&quot;&quot;&quot;
+import os
+import torch
+import torch.distributed as dist
+
+
+def main():
+    dist.init_process_group(&quot;nccl&quot;)
+    rank, world = dist.get_rank(), dist.get_world_size()
+    torch.cuda.set_device(int(os.environ[&quot;LOCAL_RANK&quot;]))
+    for mb in [1, 8, 64, 256, 1024]:
+        n = mb * 1024 * 1024 // 2                       # bf16 元素数
+        x = torch.zeros(n, dtype=torch.bfloat16, device=&quot;cuda&quot;)
+        for _ in range(5):
+            dist.all_reduce(x)
+        torch.cuda.synchronize()
+        start, end = torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True)
+        iters = 20
+        start.record()
+        for _ in range(iters):
+            dist.all_reduce(x)
+        end.record()
+        torch.cuda.synchronize()
+        t = start.elapsed_time(end) / iters / 1e3       # 秒
+        algbw = mb * 1024 * 1024 / t / 1e9
+        busbw = algbw * 2 * (world - 1) / world
+        if rank == 0:
+            print(f&quot;{mb:5d} MB  time={t*1e3:7.3f} ms  algbw={algbw:6.1f} GB/s  busbw={busbw:6.1f} GB/s&quot;)
+    dist.destroy_process_group()
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre></details></div><div class="card" id="L9"><h3>L9：K8s 上的 GPU 共享、gang 调度和按排队扩缩容 <span class="tag">约 8 小时</span></h3><p><b>目标：</b>补上“GPU 管理调度 / 云平台”方向的实战经验（这是公开面经最少、但云厂商岗位必问的部分）。</p>
+<ol><li>在云上开一个带 GPU 节点的托管 K8s 集群（或单机 k3s + GPU），安装 NVIDIA GPU Operator。</li><li>应用 01：开启时间片，观察 Allocatable 变化，两个 Pod 共享一张卡跑推理，观察显存争抢。</li><li>安装 Volcano，应用 02：验证 gang 调度在资源不足时整体等待。</li><li>应用 03 部署 vLLM，安装 Prometheus 与 KEDA，应用 04，压测观察扩容和冷启动时间。</li><li>进阶：如果有 A100/H100，试 MIG；试 HAMi 的显存上限隔离。</li></ol><p><b>完成标准：</b>能讲清 device plugin 链路，并给出你测到的冷启动时间和优化后的数字。</p><details><summary>查看 labs/k8s/01-time-slicing-config.yaml</summary><pre><code># Lab 9-1：GPU 时间片共享（NVIDIA GPU Operator）。一张卡虚拟成 4 份 nvidia.com/gpu，适合小模型推理/开发环境。
+# 应用后执行：
+#   kubectl patch clusterpolicies.nvidia.com/cluster-policy -n gpu-operator --type merge \
+#     -p &#x27;{&quot;spec&quot;: {&quot;devicePlugin&quot;: {&quot;config&quot;: {&quot;name&quot;: &quot;time-slicing-config&quot;, &quot;default&quot;: &quot;any&quot;}}}}&#x27;
+# 观察：kubectl describe node &lt;gpu-node&gt; 里 nvidia.com/gpu 的 Allocatable 从 1 变为 4。
+# 思考题：时间片没有显存隔离，两个 Pod 都申请 90% 显存会怎样？和 MIG / MPS / HAMi 比各适合什么场景？
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: time-slicing-config
+  namespace: gpu-operator
+data:
+  any: |-
+    version: v1
+    flags:
+      migStrategy: none
+    sharing:
+      timeSlicing:
+        resources:
+        - name: nvidia.com/gpu
+          replicas: 4
+</code></pre></details><details><summary>查看 labs/k8s/02-volcano-gang-job.yaml</summary><pre><code># Lab 9-2：Volcano gang scheduling。minAvailable=2：两个 worker 必须同时拿到 GPU 才会一起启动。
+# 实验：把 replicas 和 minAvailable 设成比集群空闲 GPU 多 1，观察 PodGroup 一直 Pending 而不是“部分启动占卡”；
+#       再用默认调度器（删掉 schedulerName）对比。
+apiVersion: batch.volcano.sh/v1alpha1
+kind: Job
+metadata:
+  name: gang-demo
+spec:
+  minAvailable: 2
+  schedulerName: volcano
+  queue: default
+  plugins:
+    svc: []
+    env: []
+  tasks:
+  - name: worker
+    replicas: 2
+    template:
+      spec:
+        restartPolicy: OnFailure
+        containers:
+        - name: worker
+          image: &lt;你可用的 PyTorch CUDA 镜像&gt;
+          command: [&quot;bash&quot;, &quot;-c&quot;, &quot;nvidia-smi &amp;&amp; sleep 3600&quot;]
+          resources:
+            limits:
+              nvidia.com/gpu: 1
+</code></pre></details><details><summary>查看 labs/k8s/03-vllm-deployment.yaml</summary><pre><code># Lab 9-3：在 K8s 上部署 vLLM OpenAI 兼容服务。模型和参数按你的 GPU 调整；镜像标签建议固定到具体版本。
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vllm-qwen
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: vllm-qwen
+  template:
+    metadata:
+      labels:
+        app: vllm-qwen
+    spec:
+      containers:
+      - name: vllm
+        image: vllm/vllm-openai:latest
+        args: [&quot;--model&quot;, &quot;Qwen/Qwen2.5-7B-Instruct&quot;,
+               &quot;--gpu-memory-utilization&quot;, &quot;0.90&quot;,
+               &quot;--max-model-len&quot;, &quot;8192&quot;]
+        ports:
+        - containerPort: 8000
+        readinessProbe:
+          httpGet: {path: /health, port: 8000}
+          initialDelaySeconds: 60
+          periodSeconds: 10
+        resources:
+          limits:
+            nvidia.com/gpu: 1
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: vllm-qwen
+  labels:
+    app: vllm-qwen
+spec:
+  selector:
+    app: vllm-qwen
+  ports:
+  - name: http
+    port: 8000
+    targetPort: 8000
+</code></pre></details><details><summary>查看 labs/k8s/04-keda-scaledobject.yaml</summary><pre><code># Lab 9-4：按“排队请求数”而不是 CPU 给 LLM 服务扩缩容（需要已安装 KEDA 和 Prometheus，并抓取 vLLM 的 /metrics）。
+# 实验：用 bench 工具压到排队，观察副本从 1 扩到多个，记录“扩容决策 -&gt; 新副本 Ready”的耗时，这就是冷启动时间；
+#       然后尝试：权重放本地 NVMe / 预拉镜像，看冷启动缩短多少。面试讲弹性时用这组数字。
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: vllm-qwen
+spec:
+  scaleTargetRef:
+    name: vllm-qwen
+  minReplicaCount: 1
+  maxReplicaCount: 4
+  cooldownPeriod: 300
+  triggers:
+  - type: prometheus
+    metadata:
+      serverAddress: http://&lt;你的 Prometheus 地址&gt;:9090
+      query: sum(vllm:num_requests_waiting{model_name=&quot;Qwen/Qwen2.5-7B-Instruct&quot;})
+      threshold: &quot;5&quot;
+</code></pre></details></div><div class="card" id="L10"><h3>L10：PD 分离与 EP 部署实验（进阶） <span class="tag">约 8 小时</span></h3><p><b>目标：</b>对 PD 分离、EP、DBO 有一手体验。需要至少 2 张卡（PD 分离）或多机（大 EP）。</p>
+<ol><li>按 SGLang 或 vLLM 当前文档启动一个 prefill 实例和一个 decode 实例（以官方文档的参数为准，版本变化较快）。</li><li>对比混合部署与 PD 分离在长 prompt 场景下的 TTFT 和 TPOT 抖动。</li><li>有多卡时用一个小 MoE 模型（如 Qwen3-30B-A3B）对比 TP 与 EP 的吞吐。</li></ol><p><b>完成标准：</b>能用自己的数据说明“什么时候值得做 PD 分离”。</p></div>
+<footer>更新于 2026-12-11。内容为个人学习整理，面经题目来自公开帖子并标注出处；答案要点、补充题、模拟面试的追问与评分标准为整理者所写，可能有错，欢迎对照原始资料。</footer>
+</main><script>
+document.querySelectorAll('section[id^=m]').forEach(sec=>{
+ const t=sec.querySelector('.timer'),steps=[...sec.querySelectorAll('.step')],score=sec.querySelector('.score');let left=+t.dataset.min*60,h=null;
+ const show=()=>{t.textContent=String(Math.floor(Math.abs(left)/60)).padStart(2,'0')+':'+String(Math.abs(left)%60).padStart(2,'0');t.style.color=left<0?'var(--acc)':'';};
+ const upd=()=>{const v=steps.map(s=>+(s.querySelector('select').value[0]||0)).filter(x=>x);score.textContent=v.length?('已评 '+v.length+' 题，平均 '+(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1)):'';};
+ sec.querySelectorAll('button').forEach(b=>b.onclick=()=>{const a=b.dataset.act;
+  if(a==='start'){if(h){clearInterval(h);h=null;b.textContent='继续计时';}else{h=setInterval(()=>{left--;show();},1000);b.textContent='暂停';}}
+  if(a==='next'){const n=steps.find(s=>s.classList.contains('hidden'));if(n)n.classList.remove('hidden');}
+  if(a==='all')steps.forEach(s=>s.classList.remove('hidden'));
+  if(a==='reset'){clearInterval(h);h=null;left=+t.dataset.min*60;show();steps.forEach((s,i)=>s.classList.toggle('hidden',i>0));sec.querySelector('[data-act=start]').textContent='开始计时';}});
+ steps.forEach(s=>{const sel=s.querySelector('select'),k='llmguide-'+sel.dataset.key;try{sel.value=localStorage.getItem(k)||'';}catch(e){}
+  sel.onchange=()=>{try{localStorage.setItem(k,sel.value);}catch(e){}upd();};});upd();});
+</script></body></html>

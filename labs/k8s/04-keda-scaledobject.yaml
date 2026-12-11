@@ -1,0 +1,19 @@
+# Lab 9-4：按“排队请求数”而不是 CPU 给 LLM 服务扩缩容（需要已安装 KEDA 和 Prometheus，并抓取 vLLM 的 /metrics）。
+# 实验：用 bench 工具压到排队，观察副本从 1 扩到多个，记录“扩容决策 -> 新副本 Ready”的耗时，这就是冷启动时间；
+#       然后尝试：权重放本地 NVMe / 预拉镜像，看冷启动缩短多少。面试讲弹性时用这组数字。
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: vllm-qwen
+spec:
+  scaleTargetRef:
+    name: vllm-qwen
+  minReplicaCount: 1
+  maxReplicaCount: 4
+  cooldownPeriod: 300
+  triggers:
+  - type: prometheus
+    metadata:
+      serverAddress: http://<你的 Prometheus 地址>:9090
+      query: sum(vllm:num_requests_waiting{model_name="Qwen/Qwen2.5-7B-Instruct"})
+      threshold: "5"
