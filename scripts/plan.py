@@ -63,7 +63,8 @@ dict(id="mm-engine", title="推理引擎：vLLM 与 SGLang", md="""
 - Continuous batching
 - Token budget：max_num_batched_tokens
 - Chunked prefill（混批）
-- Cache-aware 调度（最长前缀优先）
+- 调度策略：SGLang 默认 FCFS，可选 LPM（最长前缀优先）、DFS-weight
+- KV 不足：SGLang retract + new_token_ratio，vLLM 抢占 + recompute
 - CPU 与 GPU 重叠（overlap / 异步调度）
 ## 前缀缓存
 - vLLM：块级链式哈希 + LRU
@@ -182,7 +183,7 @@ dict(w=2, theme="CUDA / Triton 与 FlashAttention", learn=["CUDA 编程模型、
 dict(w=3, theme="vLLM：PagedAttention 与调度", learn=["PagedAttention、block table", "continuous batching、chunked prefill", "V1 调度器、抢占、前缀缓存"],
      do=["L1 跑通 vLLM 并压测", "L5 分页分配器", "读 vLLM V1 调度器与 KV cache manager 源码"], read=["PagedAttention（SOSP'23）", "Orca（OSDI'22）", "Sarathi-Serve（OSDI'24）"],
      out="画出一个请求在 vLLM 里的完整生命周期"),
-dict(w=4, theme="SGLang：RadixAttention 与运行时", learn=["RadixAttention、cache-aware 调度", "overlap scheduler", "结构化输出、多模态、TP 下 ViT 复用"],
+dict(w=4, theme="SGLang：RadixAttention 与运行时", learn=["RadixAttention、调度策略（默认 FCFS，可选 LPM）、retract", "overlap scheduler", "结构化输出、多模态、TP 下 ViT 复用"],
      do=["L1 跑通 SGLang，与 vLLM 对比", "L5 的 radix cache 部分", "读 SGLang scheduler 与 radix cache 源码"], read=["SGLang 论文（NeurIPS'24）", "SGLang 官方博客（大规模 EP、PD 分离部署）"],
      out="说清 vLLM 与 SGLang 的 5 个实质差异"),
 dict(w=5, theme="量化", learn=["LLM.int8、SmoothQuant、AWQ、GPTQ", "FP8（E4M3/E5M2）、MXFP4、NVFP4", "W4A16 kernel 原理、FP8 KV"],
@@ -207,7 +208,7 @@ dict(w=11, theme="系统设计", learn=["LLM Serving 设计框架：澄清 → �
      do=["每天一道设计题，按模拟 5 的结构自讲 30 分钟并录音复盘"], read=["Google SRE 书中关于负载均衡与过载的章节"],
      out="完成模拟 5，英文版至少练 2 次"),
 dict(w=12, theme="冲刺与定向准备", learn=["把项目用 STAR 写成 3 个 2 分钟故事，每个都带数字", "按目标公司补针对性内容（见下表）"],
-     do=["8 场模拟面试全部做一遍并打分", "LeetCode 高频 100 题过一遍"], read=["目标公司近 3 个月的新面经（牛客、一亩三分地）"],
+     do=["全部模拟面试做一遍并打分", "LeetCode 高频 100 题过一遍"], read=["目标公司近 3 个月的新面经（牛客、一亩三分地）"],
      out="每场模拟面试自评都达到“合格”以上"),
 ]
 

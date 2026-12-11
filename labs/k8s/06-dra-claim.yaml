@@ -1,0 +1,42 @@
+# 资深实验 S4：在 kind 集群（Kubernetes 1.34 及以上）上体验 DRA，不需要真 GPU。
+# 先按 kubernetes-sigs/dra-example-driver 的说明安装示例驱动，它会创建 DeviceClass gpu.example.com，
+# 并为每个节点发布带属性的假 GPU（ResourceSlice）。属性名以示例驱动当前文档为准。
+# 观察：kubectl get resourceslices -o yaml；kubectl get resourceclaims
+# 对比 device plugin：这里的调度器能看到设备属性，并能让两个容器共享同一个 claim。
+apiVersion: resource.k8s.io/v1
+kind: ResourceClaimTemplate
+metadata:
+  name: one-gpu
+spec:
+  spec:
+    devices:
+      requests:
+      - name: gpu
+        exactly:
+          deviceClassName: gpu.example.com
+          # 用 CEL 按属性挑设备（属性名以示例驱动发布的 ResourceSlice 为准）
+          selectors:
+          - cel:
+              expression: device.attributes["gpu.example.com"].index < 4
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: dra-shared-gpu
+spec:
+  resourceClaims:
+  - name: gpu
+    resourceClaimTemplateName: one-gpu
+  containers:
+  - name: a
+    image: ubuntu:24.04
+    command: ["sh", "-c", "env | grep -i gpu; sleep 3600"]
+    resources:
+      claims:
+      - name: gpu                                 # 两个容器引用同一个 claim，共享同一个设备
+  - name: b
+    image: ubuntu:24.04
+    command: ["sh", "-c", "env | grep -i gpu; sleep 3600"]
+    resources:
+      claims:
+      - name: gpu

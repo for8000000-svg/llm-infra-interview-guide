@@ -88,7 +88,7 @@ EXTRA_ITEMS = {
   dict(q="Context Parallel：AllGather KV 和 Ring Attention 两种做法怎么选？Ring Attention 怎么把通信藏起来？", src=["BDU2", "XHS1"],
        ans="AllGather：每卡算自己那段 Q，先把所有卡的 K/V 收齐再算，实现简单，适合 GQA/MLA 这种 KV 很小的模型，但峰值显存要放下完整 KV。Ring：每卡把 K/V 块沿环传给下一卡，同时用手上这块做计算，N−1 轮后算完；只要单块计算时间 ≥ 传输时间就能完全重叠，显存只需两块缓冲。因果掩码下按顺序切会负载不均（后面的卡要算更多块），常用 zigzag/load-balance 切分：把序列分 2N 段，第 i 卡拿第 i 段和第 2N−1−i 段。"),
   dict(q="CP 卡数从 2 加到 4 时，开销会怎么变？什么时候 CP 不划算？", src=["XHS1", "BDU2"],
-       ans="每卡计算量减半，但每卡要接收的 KV 总量基本不变（都要看到全序列的 K/V），环上轮数从 1 增到 3，每轮块变小，计算时间变短后更难盖住传输与启动延迟；短序列时固定开销占比上升。判断：单块注意力计算时间 vs 一块 KV 的传输时间（跨机时带宽低很多）。序列不够长、KV 头很多、跨节点时 CP 往往不划算，可以换 PP 或更大 TP。"),
+       ans="每卡计算量减半，而每卡要接收的 KV 是全序列的 (N−1)/N，从 1/2 升到 3/4（反而变多），环上轮数从 1 增到 3，每轮块变小，计算时间变短后更难盖住传输与启动延迟；短序列时固定开销占比上升。判断：单块注意力计算时间 vs 一块 KV 的传输时间（跨机时带宽低很多）。序列不够长、KV 头很多、跨节点时 CP 往往不划算，可以换 PP 或更大 TP。"),
   dict(q="Chunked Pipeline Parallel（CPP）是什么？为什么长上下文 prefill（如 256K）有人选 PP 而不是 CP？", src=["XHS1", "BDU2"],
        ans="CPP：把一条长 prompt 切成多个 chunk，像微批一样依次送进流水线，第 1 个 chunk 进入第 2 个 stage 时第 2 个 chunk 进入第 1 个 stage，后面的 chunk 用前面 chunk 写好的 KV。好处：通信只有 stage 间的激活（点对点、量小），比 CP 每层传 KV 省得多，适合跨机；单请求的 TTFT 也能被多个 stage 分摊。问题：chunk 越往后注意力越贵，各 stage 时间不均产生气泡，需要动态调 chunk 大小（越往后越小）；lm_head 常放最后一个 stage 并相应少分几层来均衡。"),
   dict(q="想把 TTFT 降 40%，你会怎么调并行配置？扩大 TP 的通信代价是什么？", src=["BDU2"],

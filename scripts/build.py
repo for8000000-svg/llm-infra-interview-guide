@@ -6,13 +6,24 @@ from collections import Counter, defaultdict
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-import sources, questions, mock, plan, extra, posts  # noqa: E402
+import sources, questions, mock, plan, extra, posts, senior  # noqa: E402
 
 SOURCES = dict(sources.SOURCES); SOURCES.update(extra.EXTRA_SOURCES)
 CRED_TEXT = sources.CRED_TEXT
-SECTIONS = [dict(s, items=list(s["items"]) + extra.EXTRA_ITEMS.get(s["id"], [])) for s in questions.SECTIONS]
-MOCKS = list(mock.MOCKS) + extra.EXTRA_MOCKS
-LABS = mock.LABS
+SECTIONS = [dict(s, items=[dict(it) for it in list(s["items"]) + extra.EXTRA_ITEMS.get(s["id"], [])]) for s in questions.SECTIONS]
+# 资深级调整（见 review/senior-review.md）：标出偏初级的题、给已有题追加“资深追问”、新增资深专题
+def _find(sec, prefix):
+    hits = [it for s in SECTIONS if s["id"] == sec for it in s["items"] if it["q"].startswith(prefix)]
+    assert len(hits) == 1, (sec, prefix, len(hits))
+    return hits[0]
+for _sec, _p in senior.JUNIOR:
+    _find(_sec, _p)["level"] = "basic"
+for _sec, _p, _html in senior.ADDONS:
+    _it = _find(_sec, _p)
+    _it["ans"] = _it["ans"] + "<p><b>资深追问：</b>%s</p>" % _html
+SECTIONS.append(dict(senior.SECTION, items=[dict(it) for it in senior.SECTION["items"]]))
+MOCKS = list(mock.MOCKS) + extra.EXTRA_MOCKS + senior.MOCKS
+LABS = mock.LABS + senior.LABS
 FOCUS = list(plan.COMPANY_FOCUS) + extra.EXTRA_FOCUS
 UPDATED = "2026-12-11"
 
@@ -130,10 +141,15 @@ def build_interview():
                 label = '<span class="tag real">面经原题（转载/汇总来源）</span>'
             else:
                 label = '<span class="tag real">面经原题</span>'
+            lvl = it.get("level", "")
+            if lvl == "basic":
+                label += '<span class="tag">对资深候选人偏基础，快速过</span>'
+            elif lvl == "senior":
+                label = '<span class="tag add">资深专题 · 整理者补充</span>'
             comps_attr = "|".join(companies_of(it["src"]))
-            items.append('<div class="q %s" data-kind="%s" data-comp="%s"><div class="qt">%d. %s</div><div>%s%s</div>'
+            items.append('<div class="q %s" data-kind="%s" data-comp="%s" data-level="%s"><div class="qt">%d. %s</div><div>%s%s</div>'
                          '<details><summary>答案要点</summary><div class="ans">%s</div></details></div>' % (
-                             kind, kind, e(comps_attr), i, it["q"], label, src_tags(it["src"]), it["ans"]))
+                             kind, kind, e(comps_attr), lvl, i, it["q"], label, src_tags(it["src"]), it["ans"]))
         parts.append('<section id="%s"><h2>%s</h2><p class="lead">%s</p>%s</section>' % (s["id"], e(s["title"]), s.get("intro", ""), "".join(items)))
     rows = []
     for k in sorted(SOURCES, key=lambda k: (SOURCES[k]["company"], k)):
@@ -141,7 +157,7 @@ def build_interview():
         rows.append('<tr id="src-%s"><td>%s</td><td>%s</td><td><a href="%s" rel="noopener" target="_blank">%s</a></td><td>%s</td><td>%s</td><td>%s</td></tr>' % (
             k, k, e(v["company"]), e(v["url"]), e(v["title"]), e(v["date"]), e(v["site"]), "%s · %s" % (v["cred"], e(CRED_TEXT[v["cred"]]))))
     body = """<h1>面试题库：按面试内容整理</h1>
-<p class="lead">共 %d 题，其中 <b>%d 题来自公开面经</b>（每题标出处，点标签跳到来源表），<b>%d 题为整理者补充</b>（多集中在面经覆盖不到的 GPU 调度、云平台方向）。来源 %d 篇面经帖子 + %d 篇汇总帖，时间范围以 2025 年底到 2026 年为主。</p>
+<p class="lead">共 %d 题，其中 <b>%d 题来自公开面经</b>（每题标出处，点标签跳到来源表），<b>%d 题为整理者补充</b>（多集中在面经覆盖不到的 GPU 调度、云平台方向，以及第十三章资深专题）。已经熟悉 SGLang / K8s 的资深候选人，可以在筛选里隐藏标为“快速过”的基础题，重点看第十三章和带“资深追问”的题。来源 %d 篇面经帖子 + %d 篇汇总帖，时间范围以 2025 年底到 2026 年为主。</p>
 <div class="note"><b>覆盖不足的地方，请注意：</b>
 <ul class="tight"><li><b>DeepSeek</b>：公开一手面经几乎没有，只能确认流程（单轮 1.5–2 小时、编程题按背景定制）；相关题目来自二手笔试帖，可信度低，主要靠读 DeepSeek 技术报告准备。</li>
 <li><b>Google</b>：一亩三分地正文需要登录，这里只拿到话题和题库站的题面，细节有限。</li>
@@ -152,6 +168,7 @@ def build_interview():
 <div class="toolbar" style="margin-top:20px"><input id="kw" placeholder="搜索关键词，如 PagedAttention、EP、量化" size="28">
 <select id="comp"><option value="">全部公司</option>%s</select>
 <select id="kind"><option value="">原题 + 补充</option><option value="real">只看面经原题</option><option value="add">只看补充题</option></select>
+<select id="lvl"><option value="">全部难度</option><option value="nobasic">隐藏“快速过”的基础题</option><option value="senior">只看资深专题</option></select>
 <label><input type="checkbox" id="hide"> 练习模式（隐藏答案）</label><span id="cnt" class="tag"></span></div>
 <div id="qs">%s</div>
 <h2 id="sources">来源表</h2>
@@ -159,12 +176,12 @@ def build_interview():
 <div style="overflow:auto"><table><tr><th>ID</th><th>公司</th><th>标题</th><th>时间</th><th>站点</th><th>可信度</th></tr>%s</table></div>
 """ % (n_q, n_real, n_add, n_posts, len(SOURCES) - n_posts, toc, len(SOURCES), opts, "".join(parts), "".join(rows))
     js = """<script>
-const kw=document.getElementById('kw'),comp=document.getElementById('comp'),kind=document.getElementById('kind'),hide=document.getElementById('hide'),cnt=document.getElementById('cnt');
-function f(){const k=kw.value.trim().toLowerCase(),c=comp.value,t=kind.value;let n=0;
-document.querySelectorAll('.q').forEach(q=>{const ok=(!k||q.textContent.toLowerCase().includes(k))&&(!c||q.dataset.comp.split('|').includes(c))&&(!t||q.dataset.kind===t);q.style.display=ok?'':'none';if(ok)n++;});
+const kw=document.getElementById('kw'),comp=document.getElementById('comp'),kind=document.getElementById('kind'),lvl=document.getElementById('lvl'),hide=document.getElementById('hide'),cnt=document.getElementById('cnt');
+function f(){const k=kw.value.trim().toLowerCase(),c=comp.value,t=kind.value,l=lvl.value;let n=0;
+document.querySelectorAll('.q').forEach(q=>{const lv=q.dataset.level;const ok=(!k||q.textContent.toLowerCase().includes(k))&&(!c||q.dataset.comp.split('|').includes(c))&&(!t||q.dataset.kind===t)&&(!l||(l==='senior'?lv==='senior':lv!=='basic'));q.style.display=ok?'':'none';if(ok)n++;});
 document.querySelectorAll('#qs section').forEach(s=>{s.style.display=[...s.querySelectorAll('.q')].some(q=>q.style.display!=='none')?'':'none'});
 cnt.textContent='显示 '+n+' 题';document.body.classList.toggle('hideans',hide.checked);}
-[kw,comp,kind,hide].forEach(x=>x.addEventListener('input',f));f();
+[kw,comp,kind,lvl,hide].forEach(x=>x.addEventListener('input',f));f();
 </script>"""
     return page("interview.html", "面试题库", body, extra_js=js)
 
@@ -194,11 +211,11 @@ def build_mock():
         labs.append("""<div class="card" id="%s"><h3>%s：%s <span class="tag">约 %d 小时</span></h3><p><b>目标：</b>%s</p>
 <ol>%s</ol><p><b>完成标准：</b>%s</p>%s</div>""" % (lab["id"], lab["id"], e(lab["title"]), lab["hours"], lab["goal"], "".join("<li>%s</li>" % s for s in lab["steps"]), lab["check"], code))
     body = """<h1>模拟面试与实战练习</h1>
-<p class="lead">%d 场模拟面试按真实面经的风格和题目顺序编排；追问、考察点和评分标准由整理者撰写。建议找朋友扮演面试官，或自己限时口述并录音回听。自评分数只保存在你自己的浏览器里。</p>
+<p class="lead">%d 场模拟面试：模拟 1–8 按真实面经的风格和题目顺序编排；资深模拟 A–E 是给已经熟悉 SGLang / K8s 的资深候选人准备的（源码深挖、MoE 集群设计、事故演练、K8s 平台、行为面）。追问、考察点和评分标准由整理者撰写。建议找朋友扮演面试官，或自己限时口述并录音回听。自评分数只保存在你自己的浏览器里。</p>
 <div class="note"><b>怎么用：</b>点“开始计时”，一次只看一道题，先口头作答再展开追问和评分标准；整场结束看平均分，低于 3 分的题回到题库对应专题复习。</div>
 <ol>%s</ol>%s
 <h2 id="labs">实战实验（%d 个）</h2>
-<p class="lead">实验代码在仓库 <code>labs/</code> 目录。<b>说明：</b>kv_calc.py、paged_radix_cache.py、spec_decode_toy.py 已实际运行通过；mha_kvcache.py、triton_kernels.py、allreduce_bench.py 需要 PyTorch / Triton / GPU，整理时的环境没有这些条件，只做过语法检查，请在自己的 GPU 机器上先运行自测；K8s 的 YAML 需要按你的集群改镜像和地址。</p>
+<p class="lead">实验代码在仓库 <code>labs/</code> 目录。<b>说明：</b>kv_calc.py、paged_radix_cache.py、spec_decode_toy.py 已实际运行通过；mha_kvcache.py、triton_kernels.py、allreduce_bench.py 需要 PyTorch / Triton / GPU，整理时的环境没有这些条件，只做过语法检查，请在自己的 GPU 机器上先运行自测；K8s 的 YAML 需要按你的集群改镜像和地址（03、05 里的镜像版本号是占位，请改成你验证过的版本）。资深实验 S1–S5 面向已有经验的候选人，产出是可以在面试里直接引用的数据。</p>
 %s""" % (len(MOCKS), toc, "".join(blocks), len(LABS), "".join(labs))
     js = """<script>
 document.querySelectorAll('section[id^=m]').forEach(sec=>{
@@ -259,6 +276,11 @@ markmap:
         srows.append('<tr><td><a href="interview.html#%s">%s</a></td><td>%d</td><td>%d</td><td style="width:40%%"><div class="bar"><span style="width:%.0f%%;background:var(--real)"></span><span style="width:%.0f%%;background:var(--add)"></span></div></td></tr>' % (
             s["id"], e(s["title"]), r, a, 100 * r / mx, 100 * a / mx))
     crow = "".join('<tr><td>%s</td><td>%d</td></tr>' % (e(c), n) for c, n in company_q.most_common())
+    sweeks = []
+    for w in senior.WEEKS:
+        sweeks.append("""<div class="card week" data-w="s%d"><div class="wn">第 %d 周<br><label><input type="checkbox"> 完成</label></div><div><b>%s</b>
+<p><b>学：</b>%s</p><p><b>做：</b>%s</p><p><b>读：</b>%s</p><p><b>产出：</b>%s</p></div></div>""" % (
+            w["w"], w["w"], e(w["theme"]), "；".join(w["learn"]), "；".join(w["do"]), "；".join(w["read"]), w["out"]))
     weeks = []
     for w in plan.WEEKS:
         weeks.append("""<div class="card week" data-w="%d"><div class="wn">第 %d 周<br><label><input type="checkbox"> 完成</label></div><div><b>%s</b>
@@ -266,20 +288,22 @@ markmap:
             w["w"], w["w"], e(w["theme"]), "；".join(w["learn"]), "；".join(w["do"]), "；".join(w["read"]), w["out"]))
     focus = "".join('<tr><td><b>%s</b></td><td>%s</td><td>%s</td></tr>' % (e(f["c"]), f["focus"], src_tags(f["src"])) for f in FOCUS)
     body = """<h1>知识地图与学习计划</h1>
-<p class="lead">把所有面经题目归纳成知识范围（思维导图可拖动、缩放、点击折叠），再排成 12 周的学习计划。每周 15–20 小时；在职的话拉长到 16–20 周。</p>
+<p class="lead">把所有面经题目归纳成知识范围（思维导图可拖动、缩放、点击折叠），再排成学习计划：已经有推理或 K8s 经验、目标是资深岗的，用 <a href="#plan6">6 周资深版</a>；从头系统学习的，用 <a href="#plan12">12 周完整版</a>。每周 15–20 小时。</p>
 <h2>思维导图</h2>%s
 <h2>面经覆盖统计</h2><p class="lead">绿色 = 面经原题，黄色 = 补充题。原题多的专题是面试高频区，优先复习。</p>
 <table><tr><th>专题</th><th>原题</th><th>补充</th><th></th></tr>%s</table>
 <h3>各公司出现的原题数</h3><table><tr><th>公司</th><th>题数</th></tr>%s</table>
-<h2>12 周学习计划</h2><p class="lead">勾选“完成”会记在你的浏览器里。每周末用对应的模拟面试检验。</p>%s
+<h2 id="plan6">6 周资深版计划</h2><p class="lead">适合已经熟悉 SGLang 和 Kubernetes 的候选人：第 1 周把基础快速过一遍，之后集中在源码、分布式、K8s 平台、系统设计和事故。资深模拟 A–E 和资深实验 S1–S5 在“模拟面试与实战”页。</p>%s
+<h2 id="plan12">12 周完整版计划</h2><p class="lead">勾选“完成”会记在你的浏览器里。每周末用对应的模拟面试检验。在职的话拉长到 16–20 周。</p>%s
 <h2>各公司侧重点</h2><table><tr><th>公司</th><th>从面经看到的侧重</th><th>依据</th></tr>%s</table>
 <h2>面试前一周清单</h2><ul>
+<li>资深岗：准备 3 个带数字的项目故事和一次事故复盘，能讲到你自己做的决定和取舍。</li>
 <li>把自己项目的每个数字（基线、提升、测试条件）写在一页纸上，准备被追问“怎么测的”。</li>
 <li>能白板写：online softmax、MHA/GQA + KV Cache、一种 CUDA/Triton 归约 kernel、LRU。</li>
 <li>能当场算：KV 大小、decode 带宽下界、TP/EP 通信量、训练时间估算。</li>
 <li>能画：vLLM 请求生命周期、PD 分离数据流、EP dispatch/combine、K8s GPU 调度链路。</li>
 <li>做完至少 3 场模拟面试，平均自评 ≥ 3.5。</li></ul>
-""" % ("".join(maps), "".join(srows), crow, "".join(weeks), focus)
+""" % ("".join(maps), "".join(srows), crow, "".join(sweeks), "".join(weeks), focus)
     head = '<script src="https://cdn.jsdelivr.net/npm/markmap-autoloader@0.18"></script>'
     js = """<script>
 setTimeout(()=>{document.querySelectorAll('.markmap').forEach(d=>{if(!d.querySelector('svg')){d.style.display='none';const n=d.nextElementSibling;if(n&&n.tagName==='DETAILS')n.open=true;}});},5000);
@@ -292,7 +316,7 @@ c.classList.toggle('done',cb.checked);cb.onchange=()=>{try{localStorage.setItem(
 def build_index():
     comps = sorted(set(v["company"] for v in SOURCES.values()) - {"多家", "公司未注明"})
     body = """<h1>LLM 推理 / AI Infra 面试指南</h1>
-<p class="lead">整理阿里、字节、蚂蚁、百度、腾讯、美团、Google、DeepSeek 等公司近一年（以 2026 年为主）公开的大模型推理、SGLang/vLLM、GPU 调度与云平台方向面经，按面试内容归类成题库，配上答案要点、模拟面试和动手实验，再归纳成知识地图和 12 周学习计划。</p>
+<p class="lead">整理阿里、字节、蚂蚁、百度、腾讯、美团、Google、DeepSeek 等公司近一年（以 2026 年为主）公开的大模型推理、SGLang/vLLM、GPU 调度与云平台方向面经，按面试内容归类成题库，配上答案要点、模拟面试和动手实验，再归纳成知识地图和学习计划（6 周资深版和 12 周完整版）。第十三章是给已经熟悉 SGLang / K8s 的资深候选人准备的源码、性能、事故、平台和系统设计题。</p>
 <div class="grid">
 <div class="card"><div class="stat">%d</div>道题（%d 道面经原题 + %d 道补充）</div>
 <div class="card"><div class="stat">%d</div>篇面经帖子 + %d 篇汇总帖，涉及 %d 家公司</div>
@@ -301,9 +325,9 @@ def build_index():
 <h2>从哪里开始</h2><div class="grid">
 <a class="card" href="interviewer.html" style="text-decoration:none;color:inherit"><b>面试场景（一问一答）→</b><br>面试官一次问一题，你作答后看参考要点、追问并打分，结束给总结和错题。可还原某位面试者的整场面试。</a>
 <a class="card" href="people.html" style="text-decoration:none;color:inherit"><b>按面试者 →</b><br>%d 位面试者，每人按轮次和原帖顺序排列，看得出面试官的追问逻辑。</a>
-<a class="card" href="interview.html" style="text-decoration:none;color:inherit"><b>按专题题库 →</b><br>12 个专题，可按公司、原题/补充筛选，练习模式可隐藏答案。</a>
-<a class="card" href="mock.html" style="text-decoration:none;color:inherit"><b>模拟面试与实战 →</b><br>按真实面经风格编排的整场模拟，以及 10 个可动手的实验。</a>
-<a class="card" href="study-plan.html" style="text-decoration:none;color:inherit"><b>知识地图与学习计划 →</b><br>思维导图、覆盖统计、12 周计划、各公司侧重点。</a></div>
+<a class="card" href="interview.html" style="text-decoration:none;color:inherit"><b>按专题题库 →</b><br>13 个专题（含资深专题），可按公司、原题/补充、难度筛选，练习模式可隐藏答案。</a>
+<a class="card" href="mock.html" style="text-decoration:none;color:inherit"><b>模拟面试与实战 →</b><br>按真实面经风格编排的整场模拟、5 场资深模拟，以及 %d 个可动手的实验。</a>
+<a class="card" href="study-plan.html" style="text-decoration:none;color:inherit"><b>知识地图与学习计划 →</b><br>思维导图、覆盖统计、6 周资深版和 12 周完整版计划、各公司侧重点。</a></div>
 <h2>建议用法</h2><ol>
 <li>先看知识地图，对照自己的薄弱项定计划。</li>
 <li>每天用“面试场景”按面试者或按公司做一场一问一答，低分题会进入错题重练。</li>
@@ -315,7 +339,7 @@ def build_index():
 <li>DeepSeek、Google 和 GPU 调度/云平台方向的公开一手面经很少，这部分以补充题和官方技术资料为主。</li>
 <li>小红书、知乎不允许程序读取，没能直接收录。</li>
 <li>需要 GPU 的实验代码只做过语法检查，使用前请先跑自测。</li></ul></div>
-""" % (n_q, n_real, n_add, n_posts, len(SOURCES) - n_posts, len(comps), len(MOCKS), len(LABS), len(plan.MINDMAPS), len(PEOPLE),
+""" % (n_q, n_real, n_add, n_posts, len(SOURCES) - n_posts, len(comps), len(MOCKS), len(LABS), len(plan.MINDMAPS), len(PEOPLE), len(LABS),
        "".join('<span class="tag">%s</span>' % e(c) for c in comps))
     return page("index.html", "首页", body)
 

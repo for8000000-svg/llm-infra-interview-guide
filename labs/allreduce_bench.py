@@ -8,9 +8,10 @@ import torch.distributed as dist
 
 
 def main():
+    # 先绑定本进程的 GPU，再建 NCCL 通信器，避免通信器建在错误的卡上
+    torch.cuda.set_device(int(os.environ["LOCAL_RANK"]))
     dist.init_process_group("nccl")
     rank, world = dist.get_rank(), dist.get_world_size()
-    torch.cuda.set_device(int(os.environ["LOCAL_RANK"]))
     for mb in [1, 8, 64, 256, 1024]:
         n = mb * 1024 * 1024 // 2                       # bf16 元素数
         x = torch.zeros(n, dtype=torch.bfloat16, device="cuda")

@@ -1,4 +1,17 @@
-# Lab 9-3：在 K8s 上部署 vLLM OpenAI 兼容服务。模型和参数按你的 GPU 调整；镜像标签建议固定到具体版本。
+# Lab 9-3：在 K8s 上部署 vLLM OpenAI 兼容服务。模型和参数按你的 GPU 调整。
+# 要点：镜像固定到具体版本（不要用 latest）；模型缓存放 PVC 避免每次重下；
+# /dev/shm 用内存卷（TP>1 时 NCCL 和 PyTorch 进程间通信需要）；
+# 用 startupProbe 等模型加载完，failureThreshold × periodSeconds 要覆盖最长加载时间。
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: hf-cache
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 100Gi
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -13,21 +26,40 @@ spec:
       labels:
         app: vllm-qwen
     spec:
+      terminationGracePeriodSeconds: 120        # 给正在生成的请求留时间排空
       containers:
       - name: vllm
-        image: vllm/vllm-openai:latest
+        image: vllm/vllm-openai:v0.0.0            # 改成你验证过的具体版本号
         args: ["--model", "Qwen/Qwen2.5-7B-Instruct",
                "--gpu-memory-utilization", "0.90",
                "--max-model-len", "8192"]
+        env:
+        - name: HF_HOME
+          value: /models
         ports:
         - containerPort: 8000
+        startupProbe:
+          httpGet: {path: /health, port: 8000}
+          periodSeconds: 10
+          failureThreshold: 60                    # 最长等 10 分钟
         readinessProbe:
           httpGet: {path: /health, port: 8000}
-          initialDelaySeconds: 60
           periodSeconds: 10
+        livenessProbe:
+          httpGet: {path: /health, port: 8000}
+          periodSeconds: 20
+          failureThreshold: 3
         resources:
           limits:
             nvidia.com/gpu: 1
+        volumeMounts:
+        - {name: cache, mountPath: /models}
+        - {name: shm, mountPath: /dev/shm}
+      volumes:
+      - name: cache
+        persistentVolumeClaim: {claimName: hf-cache}
+      - name: shm
+        emptyDir: {medium: Memory, sizeLimit: 16Gi}
 ---
 apiVersion: v1
 kind: Service

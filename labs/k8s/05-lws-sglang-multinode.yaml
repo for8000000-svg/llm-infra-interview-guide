@@ -1,0 +1,85 @@
+# 资深实验 S3：用 LeaderWorkerSet 部署跨两个 Pod（两台机器）的 SGLang，TP=16。
+# 需要先安装 LWS 控制器（kubernetes-sigs/lws），并有 RDMA 网络（或先用以太网跑通，性能会差很多）。
+# 关键点：
+# - 一组 = 1 个 leader + (size-1) 个 worker，按组扩缩容、按组滚动更新；
+# - RecreateGroupOnPodRestart：组里任何一个 Pod 重启，整组重建，避免半组残留卡住 NCCL；
+# - LWS 会注入 LWS_LEADER_ADDRESS、LWS_WORKER_INDEX 等环境变量；
+# - 健康检查只放在 leader 上；只看 HTTP 存活不够，最好再检查“最近 N 秒有没有完成 forward step”。
+# SGLang 的多机参数以当前文档为准；镜像版本、模型和网卡配置按集群修改。
+apiVersion: leaderworkerset.x-k8s.io/v1
+kind: LeaderWorkerSet
+metadata:
+  name: sglang-tp16
+spec:
+  replicas: 1
+  leaderWorkerTemplate:
+    size: 2
+    restartPolicy: RecreateGroupOnPodRestart
+    leaderTemplate:
+      metadata:
+        labels: {role: leader}
+      spec:
+        containers:
+        - name: sglang
+          image: lmsysorg/sglang:v0.0.0            # 改成你验证过的版本
+          command: ["sh", "-c"]
+          args:
+          - >-
+            python3 -m sglang.launch_server --model-path deepseek-ai/DeepSeek-V3 --tp 16
+            --nnodes $(LWS_GROUP_SIZE) --node-rank $(LWS_WORKER_INDEX)
+            --dist-init-addr $(LWS_LEADER_ADDRESS):20000 --trust-remote-code
+            --host 0.0.0.0 --port 30000
+          ports:
+          - containerPort: 30000
+          startupProbe:
+            tcpSocket: {port: 30000}
+            periodSeconds: 15
+            failureThreshold: 120                  # 大模型加载可能要很久
+          readinessProbe:
+            httpGet: {path: /health, port: 30000}
+            periodSeconds: 10
+          resources:
+            limits:
+              nvidia.com/gpu: 8
+          volumeMounts:
+          - {name: shm, mountPath: /dev/shm}
+          - {name: models, mountPath: /root/.cache/huggingface}
+        volumes:
+        - name: shm
+          emptyDir: {medium: Memory, sizeLimit: 64Gi}
+        - name: models
+          hostPath: {path: /data/hf-cache}         # 每台机器预先放好权重，省去冷启动下载
+    workerTemplate:
+      spec:
+        containers:
+        - name: sglang
+          image: lmsysorg/sglang:v0.0.0
+          command: ["sh", "-c"]
+          args:
+          - >-
+            python3 -m sglang.launch_server --model-path deepseek-ai/DeepSeek-V3 --tp 16
+            --nnodes $(LWS_GROUP_SIZE) --node-rank $(LWS_WORKER_INDEX)
+            --dist-init-addr $(LWS_LEADER_ADDRESS):20000 --trust-remote-code
+          resources:
+            limits:
+              nvidia.com/gpu: 8
+          volumeMounts:
+          - {name: shm, mountPath: /dev/shm}
+          - {name: models, mountPath: /root/.cache/huggingface}
+        volumes:
+        - name: shm
+          emptyDir: {medium: Memory, sizeLimit: 64Gi}
+        - name: models
+          hostPath: {path: /data/hf-cache}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sglang-tp16
+spec:
+  selector:
+    leaderworkerset.sigs.k8s.io/name: sglang-tp16
+    role: leader
+  ports:
+  - port: 30000
+    targetPort: 30000

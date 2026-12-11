@@ -7,9 +7,9 @@
 | `docs/index.html` | 首页：统计、用法、说明 |
 | `docs/interviewer.html` | **面试场景（一问一答）**：面试官一次问一题，你作答后看参考要点和追问、自评打分；可按面试者还原整场面试，也可按公司、专题随机抽题，或做错题重练；结束给分专题总结，可导出记录 |
 | `docs/people.html` | **按面试者**：43 位面试者，每人按轮次和原帖提问顺序排列，保留上下文和追问逻辑 |
-| `docs/interview.html` | 按专题的题库：12 个专题、179 道题，每题标出处；可按公司、面经原题 / 补充题筛选，练习模式隐藏答案；底部是来源表（A/B/C 可信度） |
-| `docs/mock.html` | 8 场模拟面试（计时、逐题展开、追问、评分标准、浏览器本地自评）+ 10 个实战实验（代码内嵌） |
-| `docs/study-plan.html` | 5 张思维导图（markmap，可缩放折叠，附文字版）、面经覆盖统计、12 周学习计划（可勾选进度）、各公司侧重点、面试前一周清单 |
+| `docs/interview.html` | 按专题的题库：13 个专题、204 道题（第十三章是 25 道资深专题题，带追问链），每题标出处；可按公司、面经原题 / 补充题、难度筛选（可隐藏标为“快速过”的基础题），练习模式隐藏答案；底部是来源表（A/B/C 可信度） |
+| `docs/mock.html` | 13 场模拟面试（8 场按面经风格 + 5 场资深模拟：SGLang 源码、MoE 集群设计与成本、事故演练、K8s 多节点平台、行为面；计时、逐题展开、追问、评分标准、浏览器本地自评）+ 15 个实战实验（含 5 个资深实验，代码内嵌） |
+| `docs/study-plan.html` | 5 张思维导图（markmap，可缩放折叠，附文字版）、面经覆盖统计、6 周资深版和 12 周完整版学习计划（可勾选进度）、各公司侧重点、面试前一周清单 |
 
 ## 在线查看
 
@@ -27,6 +27,7 @@ scripts/   数据与生成脚本（改内容后运行 python3 scripts/build.py �
   posts.py      按面试者整理：每篇面经的轮次和提问顺序
   mock.py       模拟面试剧本与实验清单
   plan.py       思维导图、12 周计划、公司侧重
+  senior.py     资深级补充：快速过的基础题、资深追问、资深专题、资深模拟、6 周计划、资深实验
   build.py      生成 docs/
 labs/      实战实验代码
   kv_calc.py            KV Cache / 显存 / decode 带宽下界计算器
@@ -35,7 +36,8 @@ labs/      实战实验代码
   mha_kvcache.py        手写 MHA / GQA + KV Cache（PyTorch）
   triton_kernels.py     Triton：online softmax、LayerNorm、求和
   allreduce_bench.py    NCCL all-reduce 带宽测试（torchrun）
-  k8s/                  GPU 时间片、Volcano gang 调度、vLLM 部署、KEDA 按排队扩缩容
+  k8s/                  GPU 时间片、Volcano gang 调度、vLLM 部署、KEDA 按排队扩缩容、LWS 多节点 SGLang、DRA 示例
+review/    资深级审查报告（准确性问题清单与修改依据）
 ```
 
 ## 使用建议

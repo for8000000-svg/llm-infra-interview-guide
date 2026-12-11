@@ -4,7 +4,7 @@
 """
 
 MOCKS = [
-dict(id="m1", title="模拟 1：字节 AI Infra 推理实习一面（45 分钟）",
+dict(id="m1", title="模拟 1：字节 AI Infra 推理实习一面（45 分钟，资深候选人可选做）",
      style_src=["BD1", "BD2", "BD3"], minutes=45,
      brief="风格：先深挖项目里的推理优化（框架、FP8、profile），再开放问 GPU 微架构，最后一道 LeetCode 中等题。面试官会一路追问“为什么”和“你测过吗”。",
      steps=[
@@ -25,7 +25,7 @@ dict(id="m1", title="模拟 1：字节 AI Infra 推理实习一面（45 分钟�
        look="GPU 执行模型的理解深度。",
        good="说出 CTA 执行时间变长、带宽、tile 配置切换、波次量化，并设计 ncu 实验。"),
   dict(t=4, q="KV Cache 原理；PagedAttention 为什么效果好；了解 Prefix Cache 吗？",
-       follow=["block 大小怎么选？", "SGLang 的 RadixAttention 和 vLLM 的前缀缓存有什么不同？"],
+       follow=["block 大小怎么选？", "SGLang 的 RadixAttention 和 vLLM 的前缀缓存有什么不同？", "SGLang 默认按什么顺序调度？最长前缀优先是默认的吗？"],
        look="引擎核心机制。", good="讲到碎片、按需分配、引用计数/写时复制、token 粒度 vs block 粒度。"),
   dict(t=10, q="手撕：岛屿数量（或：环上 10 个点，n 步回到 0 的走法数）。",
        follow=["复杂度？", "如果 n 到 1e18 怎么办？（矩阵快速幂）"],
@@ -72,7 +72,7 @@ dict(id="m3", title="模拟 3：阿里 AI Infra 二面——线上故障排查�
   dict(t=6, q="复盘：你会加哪些监控和测试，避免类似问题再上线？",
        follow=[], look="工程闭环。", good="size 遍历压测、compute-sanitizer、超时转储、灰度。"),
 ]),
-dict(id="m4", title="模拟 4：推理引擎深挖快问快答（60 分钟，约 40 题）",
+dict(id="m4", title="模拟 4：推理引擎深挖快问快答（60 分钟，约 40 题；资深候选人前两段快速过）",
      style_src=["X3", "X1", "X4"], minutes=60,
      brief="风格：按 2026-03 某公司 46 题面经的顺序连环追问，节奏快，每题 1–2 分钟，答不上就跳下一题。练的是知识广度和表达压缩。建议开计时器。",
      steps=[
