@@ -430,10 +430,10 @@ def build_interviewer():
 <div id="summary" style="display:none"></div>
 """ % "".join('<option>%s</option>' % e(c) for c in comps)
     css = """<style>
-#setup .row{margin:8px 0;display:flex;gap:16px;flex-wrap:wrap;align-items:center}#setup select{font:inherit;max-width:100%%;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
-#chat{margin:14px 0}.msg{max-width:88%%;margin:10px 0;padding:10px 14px;border-radius:12px;border:1px solid var(--line)}
+#setup .row{margin:8px 0;display:flex;gap:16px;flex-wrap:wrap;align-items:center}#setup select{font:inherit;max-width:100%;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
+#chat{margin:14px 0}.msg{max-width:88%;margin:10px 0;padding:10px 14px;border-radius:12px;border:1px solid var(--line)}
 .msg.iv{background:var(--card)}.msg.me{background:var(--tag);margin-left:auto;white-space:pre-wrap}.msg.ref{background:var(--card);border-left:4px solid var(--real)}
-.msg .who{font-size:.8em;color:var(--muted);margin-bottom:4px}textarea{width:100%%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+.msg .who{font-size:.8em;color:var(--muted);margin-bottom:4px}textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
 a.btn{display:inline-block;padding:4px 12px;border-radius:6px;background:var(--acc);color:#fff;text-decoration:none}.meta{color:var(--muted);font-size:.88em}
 </style>"""
     js = "<script>const D=%s;</script>\n<script>%s</script>" % (json.dumps(data, ensure_ascii=False).replace("</", "<\\/"), INTERVIEWER_JS)
